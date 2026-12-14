@@ -33,25 +33,351 @@ dialog{width:min(640px,95vw);max-height:85vh;padding:0;border:1px solid #829bab;
 @media(max-width:1060px){.student dl{grid-template-columns:repeat(2,minmax(0,1fr))}.queryrow{grid-template-columns:110px 1fr}.radios,.fields{column-gap:11px}}
 @media(max-width:680px){.wrap{width:calc(100% - 16px)}.identity{gap:6px}.identity strong{font-size:16px}.identity>span{display:none}.session{font-size:12px;gap:6px}.session span{padding-left:6px}.pagehead{margin:10px 0 7px}.pagehead h1{font-size:21px}.pagehead span{font-size:12px}.student dl>div{grid-template-columns:45% 55%;font-size:13px;min-height:26px}.student dt,.student dd{padding:3px 4px}.student dt{letter-spacing:-.7px}nav{flex-wrap:wrap;gap:1px}nav button{padding:5px 7px;font-size:14px}nav .reset{font-size:12px}.queryrow{grid-template-columns:88px 1fr}.queryrow>strong{font-size:13px;padding:4px}.radios label,.fields label,.headcontrol label{font-size:14px}.headcontrol{gap:6px}.radios,.fields{gap:5px 9px}.fields .q{flex:1 1 150px}.guide{text-align:left}.block{font-size:12px;padding:2px}.timetable{padding:0}.tgrid{grid-template-columns:25px repeat(var(--days,5),minmax(0,1fr))}.pagehead span{display:none}}
 .clock-strip{display:grid;grid-template-columns:1fr 1fr;border:1px solid #b8cbd7;border-top:2px solid #5884a1;background:#f4f8fa;margin:0 0 10px}
-.clock-part{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 14px}.countdown-part{border-left:1px solid #c6d5df}.clock-label{display:block;font-size:14px;font-weight:700;color:#36556a}.clock-label small{font-size:12px;color:#627889;font-weight:400;margin-left:4px}.clock-part strong{display:block;font-size:25px;font-variant-numeric:tabular-nums;letter-spacing:.02em;line-height:1.2;color:#1f4560}.clock-part .unset{font-size:17px;font-weight:600;color:#576b77}.clock-part .soon{color:#a63826}.clock-source{display:flex;flex-direction:column;align-items:flex-end;gap:3px}.clock-source span{font-size:13px;color:#4d6370}.clock-source button,.clock-buttons button{font-size:14px}.clock-settings{padding:14px}.clock-settings label{display:block;margin-bottom:7px}.clock-settings input{width:100%}.clock-settings p{margin:6px 0;color:#993a2e}.clock-buttons{display:flex;gap:6px;justify-content:flex-end;margin-top:14px}.clock-buttons button:first-child{margin-right:auto}#clock-dialog{width:min(450px,96vw)}
+.clock-part{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 14px}.countdown-part{border-left:1px solid #c6d5df}.clock-label{display:block;font-size:14px;font-weight:700;color:#36556a}.clock-label small{font-size:12px;color:#627889;font-weight:400;margin-left:4px}.clock-part strong{display:block;font-size:25px;font-variant-numeric:tabular-nums;letter-spacing:.02em;line-height:1.2;color:#1f4560}.clock-part .unset{font-size:17px;font-weight:600;color:#576b77}.clock-part .soon{color:#a63826}.clock-source{display:flex;flex-direction:column;align-items:flex-end;gap:3px}.clock-source span{font-size:13px;color:#4d6370}.clock-source button,.clock-buttons button{font-size:14px}.clock-settings{padding:14px}.clock-settings label{display:block;margin-bottom:7px}.clock-settings input{width:100%}.clock-settings p{margin:6px 0;color:#993a2e}.clock-buttons{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;margin-top:14px}.clock-buttons button:first-child{margin-right:auto}#clock-dialog{width:min(450px,96vw)}
 @media(max-width:760px){.clock-strip{grid-template-columns:1fr}.clock-part{padding:6px 9px}.countdown-part{border-left:0;border-top:1px solid #c6d5df}.clock-source span{font-size:12px}}
+
+.clock-strip { grid-template-columns: 1fr 1.1fr auto; }
+.timer-actions { display:flex; flex-wrap:wrap; gap:5px; justify-content:flex-end }
+#clock-demo { color:#175581; border-color:#79a1bc; background:white }
+#clock-demo:hover { background:#e4f0fa }
+#clock-demo.running { color:#9b3419; border-color:#bd664e; background:#fff6ef }
+.main-entry {
+  display:flex; align-items:center; justify-content:center; gap:17px;
+  margin:8px 10px 8px 0; padding:10px 22px; border-radius:4px;
+  background:#105b9c; color:white; border:1px solid #104f85;
+  font-size:18px; font-weight:700; white-space:nowrap;
+}
+.main-entry::after {
+  content:''; width:8px; height:8px; transform:rotate(45deg);
+  border-right:2px solid; border-top:2px solid
+}
+.main-entry:hover:not(:disabled), .main-entry.active { background:#103e68; border-color:#103e68 }
+.main-entry.active::after { transform:rotate(135deg); margin-bottom:4px }
+.batch {
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  padding:9px 16px; min-height:42px; font-size:17px; font-weight:700;
+  border:1px solid #a63809; border-radius:4px; color:white; background:#bd430b;
+}
+.batch:hover:not(:disabled) { background:#983202; border-color:#872b00 }
+.batch-count { border-left:1px solid currentColor; padding-left:10px; font-size:15px }
+.batch:disabled { color:#56636e; background:#e4e9ec; border-color:#c5cfd6 }
+.withdraw { background:white; border-color:#cd938a; color:#a12f1e; font-size:14px; padding:3px 8px }
+.withdraw:hover:not(:disabled) { background:#fff2ed; border-color:#ba513c }
+.carttable .done { display:inline-block; margin-right:8px }
+#cancel-dialog p { margin:0 0 12px; overflow-wrap:anywhere }
+#cancel-dialog label { display:flex; gap:8px; align-items:baseline; font-size:15px }
+#cancel-dialog input { flex:none }
+#cancel-dialog .editfooter { justify-content:flex-end }
+#cancel-dialog button { padding:6px 14px }
+#cancel-dialog .confirm-cancel:not(:disabled) { background:#ad3522; color:white; border-color:#9b321e }
+@media(max-width:990px) {
+  .clock-strip { grid-template-columns:1fr auto }
+  .clock-part:first-child { grid-column:1/-1; border-bottom:1px solid #c6d5df }
+  .countdown-part { border:0 }
+  .main-entry { padding:8px 16px; font-size:16px }
+}
+@media(max-width:620px) {
+  .clock-strip { grid-template-columns:1fr }
+  .main-entry { margin:3px 9px 9px; min-height:42px }
+  .clock-part { gap:4px }
+  .clock-source button { padding:4px 6px; font-size:13px }
+  .countdown-part > div:first-child { flex:none }
+  .clock-part .unset { font-size:15px }
+  .clock-part strong:not(.unset) { font-size:21px }
+  .clock-source span { text-align:right }
+  .headcontrol:has(.batch), .batch { width:100% }
+  .headcontrol:has(.batch) { justify-content:space-between }
+  .carttable .done { display:block; margin:0 0 3px }
+  nav button { padding:6px 5px; font-size:13px }
+}
+
+.carttable .full-row { background:#fff5f2 }
+.carttable .full-row:hover { background:#feece6 }
+.carttable .full-row .name, .carttable .full-row .priority { color:#953324 }
+.carttable .closed {
+  display:inline-block; color:#a42e1b; background:#ffebe5;
+  border:1px solid #eca697; padding:3px 9px; border-radius:3px; font-size:14px
+}
+.carttable .next-choice { background:#edf9f6 }
+.carttable .next-choice .priority { color:#086250 }
+.carttable .add-backup { margin-left:6px }
+#banner .resultmsg { line-height:1.6; padding:8px 12px }
+#banner button { flex:none }
+.batch-status { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:4px 18px }
+.batch-status .pending { color:#a0321e }
+.batch-status .confirmed { color:#145e43 }
+.manual-options { display:flex; align-items:center; flex-wrap:wrap; gap:6px 12px; color:#405668 }
+.manual-options span { font-size:13px; font-weight:bold; color:#536674 }
+@media(max-width:680px) {
+  .manual-options { gap:5px 8px }
+  .manual-options span { width:100% }
+  .batch-status { justify-content:flex-start; gap:3px 12px }
+}
+/* Course tools */
+@media(min-width:761px){.mobile-section {display:none}}
+nav { flex-wrap:wrap }
+nav button { padding-inline:17px }
+nav button .quantity { margin-left:5px; font-size:13px }
+.mast .session span { color:#17557a; font-weight:700 }
+.pagehead { flex-wrap:wrap; gap:4px 12px; align-items:center }
+.pagehead .data-note { display:block; color:#536877; font-size:13px; word-break:keep-all }
+.clock-strip { margin-bottom:12px }
+#content { min-width:0 }
+#content h3 { font-size:15px; color:#1e4965; margin:12px 0 3px }
+.workspace { display:grid; grid-template-columns:minmax(0,1fr) clamp(300px,24vw,405px); gap:16px; align-items:start }
+.workspace > div { min-width:0 }
+.workspace .panelhead { row-gap:8px }
+.workspace .carttable { font-size:14px }
+.workspace .carttable td,.workspace .carttable th { padding:5px }
+.workspace .carttable .time,.workspace .carttable .name { font-size:14px }
+.workspace .carttable button { font-size:14px }
+.workspace .carttable .priority { font-size:14px }
+.workspace .carttable td.name { white-space:normal; min-width:110px; word-break:keep-all }
+.carttable .closed { font-size:13px; margin-right:5px }
+button.queue-btn { color:#154f7f; background:white; border:1px solid #5685a9 }
+button.queue-btn:hover:not(:disabled) { background:#e7f4fc }
+.mini-schedule { min-width:0; position:sticky; top:12px; margin:13px 0 0; padding:0; background:#fff }
+.mini-schedule .timetable { padding:0; margin:0 }
+.mini-schedule .tgrid { grid-template-columns:26px repeat(var(--days,5),minmax(0,1fr)); grid-template-rows:28px repeat(var(--slots,18),18px); border-top:none }
+.mini-schedule .hour,.mini-schedule .day { font-size:12px }
+.mini-schedule .gridcolumn { background-size:100% 36px; background-image:linear-gradient(to bottom, transparent 35px,#dce5e9 35px) }
+.mini-schedule .block { font-size:12px; line-height:1.24; padding:3px 2px; word-break:break-all; border-left-width:2px; letter-spacing:-.35px }
+.mini-schedule .legend { background:#f2f6f9; color:#164f72; font-weight:700; padding:8px; border:1px solid #cbd6db; border-top:0 }
+.mini-schedule .smallnote { font-size:12px }
+.mini-schedule .panelhead { margin:0 }
+.mini-schedule .headtitle h2 { font-size:16px }
+.queue-note,.report-note,.auto-note { font-size:14px; line-height:1.55; color:#456072; padding:8px 10px; margin:0; background:#f5f9fc; word-break:keep-all }
+.queue-note { border-bottom:1px solid #c7d6df }
+.auto-note { background:#fff8ed; color:#834219 }
+.queue-item,.suggestion { display:grid; align-items:center; padding:9px 10px; gap:12px; font-size:14px; border-bottom:1px solid #d5dfe5; word-break:keep-all }
+.queue-item { grid-template-columns:1.1fr .8fr 1fr auto }
+.suggestion { grid-template-columns:1fr 1fr auto }
+.queue-item small,.suggestion small { display:block; margin-top:3px; font-size:13px; color:#536a7a }
+.queue-rank { color:#17648a; font-size:16px }
+.change-note { color:#984121 }
+.actions { display:flex; gap:6px; flex-wrap:wrap }
+.subtle { color:#526878; font-size:13px }
+.history { font-size:14px; margin:6px 0 12px; padding-left:24px; color:#2b554c }
+.history li { margin-block:4px }
+.history strong { color:#0d6856 }
+#suggestions h3 { padding:7px 10px; background:#f2f7fa; margin:0 }
+#suggestions .headtitle { flex-wrap:wrap }
+#suggestions .pill { font-size:13px }
+#courses th,#courses td { font-size:14px; padding:5px 6px }
+#courses .name { white-space:normal; min-width:125px; word-break:keep-all }
+#courses .course-score { font-weight:700; color:#8b4d07 }
+#courses .capacity { color:#126756; font-weight:700 }
+#courses .headcontrol label { font-size:14px }
+#courses td:first-child { position:sticky; left:0; background:white; box-shadow:1px 0 #d0d8dd }
+#courses th:first-child { position:sticky; left:0; box-shadow:1px 0 #d0d8dd }
+#courses td { font-variant-numeric:tabular-nums }
+#courses td.code { white-space:nowrap }
+.metrics { display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin:0; padding:20px 0; border-inline:1px solid #cbd6de; text-align:center }
+.metrics dt { font-size:14px; color:#485e6f }
+.metrics dd { font-size:clamp(18px,2vw,26px); font-weight:700; color:#164c70; font-variant-numeric:tabular-nums; margin:4px 0 0 }
+.metrics div+div { border-left:1px solid #d0dce2 }
+.report-note { text-align:center; font-size:13px }
+.report-summary { display:flex; align-items:center; justify-content:center; gap:8px 22px; flex-wrap:wrap; margin:17px auto; font-size:15px }
+.report-summary b { color:#126858 }
+.report .timetable { max-width:920px }
+#queue-count:not(:empty) { display:inline-block; background:#164e71; color:white; padding:1px 6px; border-radius:10px }
+#content .summary-link { font-size:14px; padding:5px 10px; white-space:nowrap }
+#content .complete-line { display:flex; justify-content:space-between; align-items:center; background:#edf8f4; border:1px solid #b7d9ca; padding:9px 12px; color:#15533e; font-weight:bold; gap:12px; margin-top:12px }
+@media (max-width:1380px){
+  .workspace .carttable th:nth-child(2),.workspace .carttable td:nth-child(2),
+  .workspace .carttable th:nth-child(4),.workspace .carttable td:nth-child(4){display:none}
+  .workspace .headcontrol { gap:9px }
+  .workspace .manual-options { gap:6px }
+  .workspace .manual-options label { font-size:14px }
+  .queue-item { grid-template-columns:1fr 1fr }
+}
+.mini-toggle { display:none }
+@media(max-width:1140px){
+  .mini-toggle { display:block; width:100%; padding:7px 10px; color:#1d4c70; background:#e7f1f7; border-color:#acbfce }
+  #mini-view:not(.expanded) { display:none }
+  .workspace { display:flex; flex-direction:column; gap:0 }
+  .workspace > div,.mini-schedule { width:100% }
+  .mini-schedule { order:-1; position:static; margin:0 }
+  .workspace .headtitle { flex-wrap:wrap }
+  .mini-schedule .tgrid { grid-template-rows:27px repeat(var(--slots,18),14px) }
+  .mini-schedule .gridcolumn { background-size:100% 28px; background-image:linear-gradient(to bottom, transparent 27px,#dce5e9 27px) }
+  nav button { padding-inline:10px }
+}
+@media(max-width:760px){
+  .metrics { grid-template-columns:repeat(2,1fr); row-gap:14px }
+  .metrics div:nth-child(3) { border:0 }
+  .pagehead .data-note { font-size:12px }
+  nav { display:grid; grid-template-columns:repeat(3,1fr); gap:2px }
+  nav button,nav .reset { font-size:13px; margin:0; padding:6px 2px; width:100% }
+  .suggestion { grid-template-columns:1fr auto; gap:4px 10px }
+  .suggestion button { grid-column:2; grid-row:1/3 }
+  .queue-item { gap:8px; padding:8px 4px }
+  .queue-item .actions { gap:4px }
+  .queue-item .actions button { font-size:13px; padding-inline:5px }
+  .report-summary { font-size:14px; gap:6px 12px }
+  .workspace .carttable td:first-child { white-space:normal; min-width:96px }
+  .workspace .carttable th:nth-child(5),.workspace .carttable td:nth-child(5),
+  .workspace .carttable th:nth-child(6),.workspace .carttable td:nth-child(6){display:none}
+  .workspace .carttable .name { min-width:96px }
+  .mobile-section { display:block; font-weight:400; color:#5a6e7b; font-size:12px }
+  .carttable .closed { display:block; margin:2px auto 4px }
+  .manual-options { width:100% }
+  .session { flex-direction:column; align-items:end; gap:0 }
+  .session span { border:none; padding:0 }
+}
+@media print{
+  .clock-strip,.pagehead,nav,#banner,button,.queue-item .actions,.auto-note { display:none!important }
+  .wrap { width:100% }
+  .tblwrap { overflow:visible }
+  .report table { font-size:11px }
+  .report .timetable,.report .metrics,.report tr { break-inside:avoid }
+  .report .tgrid { grid-template-rows:26px repeat(var(--slots,18),13px) }
+  .report .block { font-size:12px }
+  .report .gridcolumn { background:none }
+  body { print-color-adjust:exact; -webkit-print-color-adjust:exact }
+}
+
+#university-mark, #university-mark:hover:not(:disabled) {
+  background:transparent; padding:0; border:0; cursor:default;
+  user-select:none; touch-action:manipulation; color:#13767d;
+}
+#university-mark[aria-pressed="true"], #university-mark[aria-pressed="true"]:hover:not(:disabled) { color:#173f72 }
+#cancel-dialog[hidden] {display:none}
+#cancel-dialog {
+  position:fixed; inset:0; z-index:1000; width:100%; height:100%;
+  display:grid; place-items:center; background:rgba(18,42,61,.45); padding:12px;
+}
+.cancel-box {
+  width:min(460px,100%); max-height:95vh; overflow:auto; background:#fff;
+  border:1px solid #8099a9; border-top:3px solid #285f86;
+  box-shadow:0 10px 32px #16384f35;
+}
+#cancel-dialog .cancel-body {padding:18px}
+#cancel-info {color:#385063;word-break:keep-all}
+#cancel-dialog .editfooter {gap:10px}
+#cancel-dialog .confirm-cancel:hover {background:#872211}
+.carttable .cancelled {font-size:13px;color:#785020;display:inline-block;margin-right:6px}
+@media(max-width:680px){.carttable .cancelled {display:block;margin:0 0 3px}}
+.plans{border:1px solid #c7d5df;border-bottom:0;color:#21394e}
+.course-plan{border-bottom:1px solid #d8e1e7;background:white}
+.course-plan:last-child{border-bottom:none}
+.plan-line{display:grid;grid-template-columns:78px minmax(145px,1.2fr) minmax(135px,1fr) 144px 106px;align-items:center;gap:12px;padding:13px 15px;border-left:4px solid transparent}
+.plan-line:hover{background:#f6fafc}
+.plan-state{font-weight:700;color:#235884;font-size:14px;text-align:center}
+.plan-subject,.plan-meeting,.other-options{word-break:keep-all;overflow-wrap:anywhere}
+.plan-subject strong{font-size:17px;letter-spacing:-.35px}
+.plans small,.origin,.achieved{display:block;font-size:13px;color:#546b7b;font-weight:400;margin-top:3px}
+.plan-meeting{font-size:14px;font-variant-numeric:tabular-nums}
+.plan-more{text-align:center}
+.plan-toggle{font-size:13px;background:transparent;padding:6px 3px;border:0;color:#23567c}
+.plan-toggle:after{content:'';display:inline-block;vertical-align:3px;margin-left:9px;border:solid currentColor;border-width:0 1.5px 1.5px 0;width:6px;height:6px;transform:rotate(45deg)}
+.plan-toggle[aria-expanded=true]:after{transform:rotate(225deg);vertical-align:0}
+.plan-action button{width:100%;min-height:35px;font-size:15px;border-radius:4px;padding:5px}
+.edit-plan{background:#f4f9fd;color:#235a84;border-color:#93b2ca}
+.next-plan .plan-line{background:#ecf9f5;border-color:#007864}
+.next-plan .plan-state,.confirmed-plan .plan-state{color:#076450}
+.confirmed-plan .plan-subject strong{color:#324f62}
+.confirmed-plan .plan-action button{background:white;border-color:#dec2bb;color:#903a28;font-size:14px}
+.confirmed-plan .plan-action button:hover{background:#fff3ed}
+.exhausted-plan .plan-line{background:#fff5f0;border-color:#b13e20}
+.exhausted-plan .plan-state,.full-label{color:#a13320}
+.full-label{margin-right:9px;font-size:13px}
+.other-options{padding:0 16px 4px 6%;background:#f6f9fb}
+.other-options>div{display:grid;align-items:center;grid-template-columns:62px 1.25fr 1fr auto;gap:9px;padding:10px 0;border-top:1px dashed #ccdae4;font-size:14px}
+.other-options b{color:#405e78;text-align:center}
+.other-options .full-row>div:last-child{white-space:nowrap;text-align:right}
+#content .workspace .guide{font-size:14px;padding:9px 12px;font-weight:500}
+.workspace .panelhead{padding:9px 12px;background:#edf4f8;border-top-color:#376887}
+.manual-options{font-size:13px}
+nav [hidden]{display:none}
+@media(max-width:1250px){
+ .plan-line{grid-template-columns:70px minmax(136px,1.1fr) 1fr 138px 94px;padding:11px 8px;gap:6px}
+}
+@media(max-width:760px){
+ .plan-line{grid-template-columns:1fr 130px;gap:6px 9px;padding:11px 12px}
+ .plan-subject{grid-column:1;grid-row:2}
+ .plan-meeting{grid-column:1;grid-row:3}
+ .plan-more{grid-column:2;grid-row:1;text-align:right}
+ .plan-action{grid-column:2;grid-row:2/4}
+ .plan-state{text-align:left}
+ .plan-subject strong{font-size:16px}
+ .plan-action button{min-height:40px}
+ .plan-toggle{font-size:12px}
+ .other-options>div{grid-template-columns:1fr auto}
+ .other-options>div>div:nth-child(2){grid-column:1;grid-row:2}
+ .other-options b{text-align:left}
+ .other-options>div>span{grid-column:1;grid-row:3}
+ .other-options .full-row>div:last-child{grid-column:2;grid-row:1/4}
+ .full-label{display:block;margin:0 0 4px}
+ .achieved{display:inline;margin-left:6px}
+}
+.choice-group {border-bottom:1px solid #c7d5df}
+.choice-group:last-child {border-bottom:0}
+.choice-group>div {--signal:#8595a2;--ink:#526372;--paper:#f7f9fb}
+.choice-group>.full-row {--signal:#e03232;--ink:#a11e21;--paper:#fff2f1}
+.choice-group>.success-row {--signal:#0aa264;--ink:#08633c;--paper:#ebf9f0}
+.choice-group>.next-plan {--signal:#2475bd;--ink:#155897;--paper:white}
+.choice-line {display:grid;grid-template-columns:62px minmax(0,1.3fr) minmax(0,1fr) 112px 106px;align-items:center;gap:10px;padding:10px 14px;border-left:4px solid var(--signal);background:var(--paper)}
+.choice-group>div+div {position:relative;margin:5px 8px 5px 36px}
+.choice-group>div+div:before {content:'';position:absolute;top:-5px;bottom:50%;left:-19px;width:12px;border-left:2px solid #b8c8d3;border-bottom:2px solid #b8c8d3;border-radius:0 0 0 5px}
+.choice-group>div:nth-child(2):not(:last-child):after {content:'';position:absolute;left:-19px;top:45%;bottom:0;border-left:2px solid #b8c8d3}
+.choice-rank,.choice-status {font-size:14px;font-weight:700;color:var(--ink);text-align:center}
+.choice-status:before,.result-success .name:before {content:'';display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:1px;background:var(--signal)}
+.choice-action {display:grid;gap:4px}
+.choice-action button {min-height:32px;border-radius:4px;padding:4px 6px;font-size:14px}
+.success-row .withdraw {color:#415a50;border-color:#a8c8b9}
+.later-row .plan-subject strong,.later-row .plan-meeting {color:#566779}
+.later-row .choice-status {grid-column:4/6;text-align:right;font-size:13px;font-weight:500}
+.later-row .choice-action {display:none}
+.result-success {background:#f1fbf5;--signal:#0aa264}
+.result-success td.name {color:#08633c}
+@media(max-width:760px){
+ .choice-group>div+div {margin-left:24px;margin-right:3px}
+ .choice-group>div+div:before,.choice-group>div:nth-child(2):not(:last-child):after {left:-14px}
+ .choice-line {grid-template-columns:minmax(0,1fr) 106px;padding:9px;gap:5px 6px}
+ .choice-rank {grid-area:1/1;text-align:left}
+ .choice-status,.later-row .choice-status {grid-area:1/2;text-align:center;font-size:12px}
+ .choice-line .plan-subject {grid-area:2/1}
+ .choice-line .plan-meeting {grid-area:3/1;font-size:13px}
+ .choice-action {grid-area:2/2/4/3}
+ .choice-status:before {width:8px;height:8px;margin-right:4px}
+ .later-row .plan-subject,.later-row .plan-meeting {grid-column:1/3}
+}
 </style>
 </head>
 <body>
-<header class="mast"><div class="wrap mastinner"><div class="identity"><b class="mnu">MNU</b><strong>국립목포대학교</strong><span class="divider"></span><span>통합학사정보서비스</span></div><div class="session">2026학년도 2학기 <span>발표용 시연</span></div></div></header>
+<header class="mast"><div class="wrap mastinner"><div class="identity"><button type="button" class="mnu" id="university-mark" aria-label="MNU" aria-pressed="false">MNU</button><strong>국립목포대학교</strong><span class="divider"></span><span>통합학사정보서비스</span></div><div class="session">2026학년도 2학기 <span>모의 수강신청</span></div></div></header>
 <main class="wrap">
-<div class="pagehead"><h1>수강신청</h1><span>학사정보 &nbsp;›&nbsp; 수업 &nbsp;›&nbsp; 수강신청</span></div>
+<div class="pagehead"><h1>수강신청</h1><span id="data-note" class="data-note">예비 인원·경쟁률·강의평가는 모의 데이터입니다.</span></div>
 <section class="clock-strip" aria-label="본 수강신청 타이머">
 <div class="clock-part"><div><span class="clock-label">현재 시각 <small>한국시간</small></span><strong id="current-clock" role="timer">--:--:--</strong></div><div class="clock-source"><span id="time-source" role="status">동기화 중</span><button type="button" id="sync-clock">시각 갱신</button></div></div>
-<div class="clock-part countdown-part"><div><span class="clock-label" id="count-label">본 수강신청까지</span><strong id="countdown" role="timer">시작 시각 미설정</strong></div><div class="clock-source"><span id="target-caption"></span><button type="button" id="open-target">시작 시각 설정</button></div></div>
+<div class="clock-part countdown-part"><div><span class="clock-label" id="count-label">본 수강신청까지</span><strong id="countdown" role="timer">시작 시각 미설정</strong></div><div class="clock-source"><span id="target-caption"></span><div class="timer-actions">
+<button type="button" id="clock-demo">30초 카운트다운</button>
+<button type="button" id="open-target">시작 시각 설정</button>
+</div></div></div>
+<button type="button" data-tab="main" class="main-entry" aria-controls="content">본 수강신청</button>
 </section>
 <dialog id="clock-dialog" aria-labelledby="clock-dialog-title"><form id="clock-form" novalidate>
 <div class="dialoghead"><h2 id="clock-dialog-title">본 수강신청 시작 시각</h2><button type="button" id="close-clock">닫기</button></div>
-<div class="clock-settings"><label for="clock-input">신청 대상 학년의 시작 일시 (한국시간)</label><input type="datetime-local" id="clock-input" step="1" required><p id="clock-error" role="status"></p><div class="clock-buttons"><button type="button" id="clock-demo">30초 시연</button><button type="button" id="clock-remove">설정 해제</button><button class="blue">설정 적용</button></div></div></form></dialog>
+<div class="clock-settings"><label for="clock-input">신청 대상 학년의 시작 일시 (한국시간)</label><input type="datetime-local" id="clock-input" step="1" required><p id="clock-error" role="status"></p><div class="clock-buttons"><button type="button" id="settings-demo">30초 카운트다운</button><button type="button" id="clock-remove">설정 해제</button><button class="blue">설정 적용</button></div></div></form></dialog>
 <section aria-label="학생 정보" class="student"><dl id="student"></dl></section>
-<nav aria-label="수강신청 메뉴"><button data-tab="prep">예비 수강신청</button><button data-tab="main">본 수강신청</button><button data-tab="catalog">개설 강좌 조회</button><button data-tab="week">주간 시간표</button><button type="button" data-action="reset" class="reset">시연 초기화</button></nav>
+<nav aria-label="수강신청 메뉴"><button data-tab="prep">예비 수강신청</button><button data-tab="catalog">개설 강좌 조회</button><button data-tab="week">주간 시간표</button><button data-tab="wait">대기 현황 <span id="queue-count"></span></button><button data-tab="report">신청 리포트</button><button type="button" data-action="reset" class="reset">초기화</button></nav>
 <div id="searchzone"></div><div id="banner" role="status" aria-live="polite"></div><div id="content"></div>
 </main>
+<div id="cancel-dialog" role="dialog" aria-modal="true" aria-labelledby="cancel-title" aria-describedby="cancel-course cancel-info" hidden>
+  <div class="cancel-box">
+    <div class="dialoghead"><h2 id="cancel-title">수강신청 취소</h2></div>
+    <div class="cancel-body">
+      <p><strong id="cancel-course"></strong></p>
+      <p id="cancel-info"></p>
+      <label><input type="checkbox" id="remove-cart"><span id="remove-label"></span></label>
+      <div class="editfooter">
+        <button type="button" id="keep-course">돌아가기</button>
+        <button type="button" id="confirm-withdraw" class="confirm-cancel">신청 취소 확정</button>
+      </div>
+    </div>
+  </div>
+</div>
 <dialog id="modal" aria-labelledby="modal-title"><div class="dialoghead"><h2 id="modal-title"></h2><button type="button" class="iconbtn" data-action="dismiss" aria-label="닫기">닫기</button></div><div id="modalbody"></div></dialog>
 <script>const courses = [{"code":"ZAA005","name":"생각산책","sec":"01","cr":2,"dept":"교양학부","prof":"강지영","time":"화1,2,3,4","room":"인문대학 142","cap":"80","cat":"교양필수","id":"ZAA005-01","count":42},{"code":"ZAA005","name":"생각산책","sec":"02","cr":2,"dept":"교양학부","prof":"이고은","time":"화1,2,3,4","room":"인문대학 341","cap":"80","cat":"교양필수","id":"ZAA005-02","count":56},{"code":"ZAA005","name":"생각산책","sec":"03","cr":2,"dept":"교양학부","prof":"송기태","time":"화1,2,3,4","room":"사회과학대학/경영대학 1109","cap":"80","cat":"교양필수","id":"ZAA005-03","count":70},{"code":"ZAA005","name":"생각산책","sec":"04","cr":2,"dept":"교양학부","prof":"김경옥","time":"화1,2,3,4","room":"사회과학대학/경영대학 2101","cap":"80","cat":"교양필수","id":"ZAA005-04","count":83},{"code":"ZAA005","name":"생각산책","sec":"05","cr":2,"dept":"교양학부","prof":"박성현","time":"화1,2,3,4","room":"사회과학대학/경영대학 1101","cap":"80","cat":"교양필수","id":"ZAA005-05","count":97},{"code":"ZAA005","name":"생각산책","sec":"06","cr":2,"dept":"교양학부","prof":"홍은영","time":"화1,2,3,4","room":"사회과학대학/경영대학 3106","cap":"80","cat":"교양필수","id":"ZAA005-06","count":52},{"code":"ZAA005","name":"생각산책","sec":"07","cr":2,"dept":"교양학부","prof":"강형구","time":"화1,2,3,4","room":"인문대학 141","cap":"80","cat":"교양필수","id":"ZAA005-07","count":66},{"code":"ZAA005","name":"생각산책","sec":"09","cr":2,"dept":"교양학부","prof":"강형구","time":"목9,10,11,12","room":"인문대학 142","cap":"80","cat":"교양필수","id":"ZAA005-09","count":79},{"code":"ZAA005","name":"생각산책","sec":"10","cr":2,"dept":"교양학부","prof":"송기태","time":"목9,10,11,12","room":"사회과학대학/경영대학 1109","cap":"80","cat":"교양필수","id":"ZAA005-10","count":93},{"code":"ZAA006","name":"프론티어정신","sec":"01","cr":2,"dept":"교양학부","prof":"강형구","time":"화5,6,7,8","room":"인문대학 141","cap":"78","cat":"교양필수","id":"ZAA006-01","count":47},{"code":"ZAA006","name":"프론티어정신","sec":"02","cr":2,"dept":"교양학부","prof":"강지영","time":"화5,6,7,8","room":"인문대학 142","cap":"76","cat":"교양필수","id":"ZAA006-02","count":59},{"code":"ZAA006","name":"프론티어정신","sec":"03","cr":2,"dept":"교양학부","prof":"박성현","time":"화5,6,7,8","room":"사회과학대학/경영대학 1101","cap":"80","cat":"교양필수","id":"ZAA006-03","count":75},{"code":"ZAA006","name":"프론티어정신","sec":"04","cr":2,"dept":"교양학부","prof":"이고은","time":"화5,6,7,8","room":"인문대학 341","cap":"80","cat":"교양필수","id":"ZAA006-04","count":89},{"code":"ZAA006","name":"프론티어정신","sec":"05","cr":2,"dept":"교양학부","prof":"홍은영","time":"화5,6,7,8","room":"자연과학대학1호관 1101","cap":"75","cat":"교양필수","id":"ZAA006-05","count":41},{"code":"ZAA006","name":"프론티어정신","sec":"06","cr":2,"dept":"교양학부","prof":"송기태","time":"화5,6,7,8","room":"사회과학대학/경영대학 1109","cap":"80","cat":"교양필수","id":"ZAA006-06","count":58},{"code":"ZAA006","name":"프론티어정신","sec":"07","cr":2,"dept":"교양학부","prof":"김경옥","time":"화5,6,7,8","room":"사회과학대학/경영대학 2101","cap":"80","cat":"교양필수","id":"ZAA006-07","count":71},{"code":"ZAA006","name":"프론티어정신","sec":"08","cr":2,"dept":"교양학부","prof":"홍선기","time":"화5,6,7,8","room":"사회과학대학/경영대학 3106","cap":"76","cat":"교양필수","id":"ZAA006-08","count":81},{"code":"ZAA006","name":"프론티어정신","sec":"09","cr":2,"dept":"교양학부","prof":"이용우","time":"수13,14,15,16","room":"(담양)제5학관 강당 5110","cap":"80","cat":"교양필수","id":"ZAA006-09","count":98},{"code":"ZAB005","name":"디지털문서와콘텐츠","sec":"01","cr":2,"dept":"컴퓨터학부","prof":"이영옥(융합)","time":"월9,10,11,12","room":"인문대학 423","cap":"28","cat":"교양필수","id":"ZAB005-01","count":31},{"code":"ZAB005","name":"디지털문서와콘텐츠","sec":"02","cr":2,"dept":"컴퓨터학부","prof":"김미복(컴퓨)","time":"수13,14,15,16","room":"인문대학 423","cap":"28","cat":"교양필수","id":"ZAB005-02","count":13},{"code":"ZAB005","name":"디지털문서와콘텐츠","sec":"03","cr":2,"dept":"컴퓨터학부","prof":"임도연(반도)","time":"월13,14,15,16","room":"인문대학 423","cap":"28","cat":"교양필수","id":"ZAB005-03","count":31},{"code":"ZAB005","name":"디지털문서와콘텐츠","sec":"04","cr":2,"dept":"컴퓨터학부","prof":"김미복(컴퓨)","time":"금9,10,11,12","room":"자연과학대학1호관 1125","cap":"27","cat":"교양필수","id":"ZAB005-04","count":42},{"code":"ZAB005","name":"디지털문서와콘텐츠","sec":"05","cr":2,"dept":"컴퓨터학부","prof":"유승한(컴퓨)","time":"월13,14,15,16","room":"교수회관 201-1(컴퓨터실)","cap":"37","cat":"교양필수","id":"ZAB005-05","count":38},{"code":"ZAB005","name":"디지털문서와콘텐츠","sec":"06","cr":2,"dept":"컴퓨터학부","prof":"김나영(융합)","time":"월9,10,11,12","room":"교수회관 201-1(컴퓨터실)","cap":"37","cat":"교양필수","id":"ZAB005-06","count":35},{"code":"ZAB005","name":"디지털문서와콘텐츠","sec":"07","cr":2,"dept":"컴퓨터학부","prof":"유승한(컴퓨)","time":"수13,14,15,16","room":"자연과학대학1호관 1125","cap":"27","cat":"교양필수","id":"ZAB005-07","count":59},{"code":"ZAB005","name":"디지털문서와콘텐츠","sec":"08","cr":2,"dept":"컴퓨터학부","prof":"이종우(교양)","time":"금1,2,3,4","room":"(담양)제5호관 멀티미디어실 5313","cap":"20","cat":"교양필수","id":"ZAB005-08","count":6},{"code":"ZAB005","name":"디지털문서와콘텐츠","sec":"09","cr":2,"dept":"컴퓨터학부","prof":"이용우","time":"금5,6,7,8","room":"(담양)제5학관 멀티미디어실 5313","cap":"30","cat":"교양필수","id":"ZAB005-09","count":17},{"code":"ZAB005","name":"디지털문서와콘텐츠","sec":"10","cr":2,"dept":"컴퓨터학부","prof":"김홍연(컴퓨)","time":"수9,10,11,12","room":"인문대학 423","cap":"28","cat":"교양필수","id":"ZAB005-10","count":29},{"code":"ZAB005","name":"디지털문서와콘텐츠","sec":"11","cr":2,"dept":"컴퓨터학부","prof":"김민수","time":"월9,10,11,12","room":"사회과학대학/경영대학 3182","cap":"25","cat":"교양필수","id":"ZAB005-11","count":23},{"code":"ZAB005","name":"디지털문서와콘텐츠","sec":"12","cr":2,"dept":"컴퓨터학부","prof":"김민수(컴퓨)","time":"금9,10,11,12","room":"인문대학 423","cap":"","cat":"교양필수","id":"ZAB005-12","count":28},{"code":"ZAB005","name":"디지털문서와콘텐츠","sec":"13","cr":2,"dept":"컴퓨터학부","prof":"김민수(컴퓨)","time":"월9,10,11,12","room":"사회과학대학/경영대학 3102","cap":"30","cat":"교양필수","id":"ZAB005-13","count":28},{"code":"ZAB005","name":"디지털문서와콘텐츠","sec":"14","cr":2,"dept":"컴퓨터학부","prof":"김홍영","time":"월13,14,15,16","room":"사회과학대학/경영대학 3182","cap":"30","cat":"교양필수","id":"ZAB005-14","count":21},{"code":"ZAB005","name":"디지털문서와콘텐츠","sec":"15","cr":2,"dept":"컴퓨터학부","prof":"유승한(컴퓨)","time":"수9,10,11,12","room":"사회과학대학/경영대학 3102","cap":"30","cat":"교양필수","id":"ZAB005-15","count":35},{"code":"ZAB005","name":"디지털문서와콘텐츠","sec":"16","cr":2,"dept":"컴퓨터학부","prof":"김나영(융합)","time":"월13,14,15,16","room":"사회과학대학/경영대학 1160","cap":"30","cat":"교양필수","id":"ZAB005-16","count":26},{"code":"ZAB017","name":"AI활용프로그래밍","sec":"01","cr":2,"dept":"컴퓨터학부","prof":"김미선(정보)","time":"월13,14,15,16","room":"자연과학대학1호관 1125","cap":"27","cat":"교양필수","id":"ZAB017-01","count":38},{"code":"ZAB017","name":"AI활용프로그래밍","sec":"02","cr":2,"dept":"컴퓨터학부","prof":"김미선(정보)","time":"월9,10,11,12","room":"자연과학대학1호관 1125","cap":"27","cat":"교양필수","id":"ZAB017-02","count":36},{"code":"ZAB017","name":"AI활용프로그래밍","sec":"03","cr":2,"dept":"컴퓨터학부","prof":"김미선(정보)","time":"수13,14,15,16","room":"사회과학대학/경영대학 1160","cap":"30","cat":"교양필수","id":"ZAB017-03","count":16},{"code":"ZAB017","name":"AI활용프로그래밍","sec":"04","cr":2,"dept":"컴퓨터학부","prof":"이재홍(교양)","time":"월3,4,5,6","room":"(담양)제5호관 멀티미디어실 5312","cap":"20","cat":"교양필수","id":"ZAB017-04","count":4},{"code":"ZAB017","name":"AI활용프로그래밍","sec":"05","cr":2,"dept":"컴퓨터학부","prof":"이재홍(교양)","time":"수9,10,11,12","room":"(담양)제5호관 멀티미디어실 5312","cap":"20","cat":"교양필수","id":"ZAB017-05","count":11},{"code":"ZAB017","name":"AI활용프로그래밍","sec":"06","cr":2,"dept":"컴퓨터학부","prof":"신지정(컴퓨)","time":"수9,10,11,12","room":"정보종합센터 104","cap":"33","cat":"교양필수","id":"ZAB017-06","count":38},{"code":"ZAB017","name":"AI활용프로그래밍","sec":"07","cr":2,"dept":"컴퓨터학부","prof":"신지원","time":"수13,14,15,16","room":"정보종합센터 104","cap":"35","cat":"교양필수","id":"ZAB017-07","count":27},{"code":"ZAB017","name":"AI활용프로그래밍","sec":"08","cr":2,"dept":"컴퓨터학부","prof":"채정우(컴퓨)","time":"월9,10,11,12","room":"사회과학대학/경영대학 1160","cap":"30","cat":"교양필수","id":"ZAB017-08","count":33},{"code":"ZAB017","name":"AI활용프로그래밍","sec":"09","cr":2,"dept":"컴퓨터학부","prof":"김영주","time":"월9,10,11,12","room":"사회과학대학/경영대학 1168","cap":"35","cat":"교양필수","id":"ZAB017-09","count":38},{"code":"ZAB017","name":"AI활용프로그래밍","sec":"10","cr":2,"dept":"컴퓨터학부","prof":"김나영(융합)","time":"금5,6,7,8","room":"자연과학대학1호관 1125","cap":"28","cat":"교양필수","id":"ZAB017-10","count":24},{"code":"ZAB007","name":"사고와표현","sec":"01","cr":2,"dept":"교양학부","prof":"오청진","time":"월1,2,3,4","room":"인문대학 253","cap":"35","cat":"교양필수","id":"ZAB007-01","count":25},{"code":"ZAB007","name":"사고와표현","sec":"02","cr":2,"dept":"교양학부","prof":"오청진","time":"월5,6,7,8","room":"인문대학 253","cap":"35","cat":"교양필수","id":"ZAB007-02","count":31},{"code":"ZAB007","name":"사고와표현","sec":"03","cr":2,"dept":"교양학부","prof":"마혜정","time":"월1,2,3,4","room":"인문대학 251","cap":"35","cat":"교양필수","id":"ZAB007-03","count":37},{"code":"ZAB007","name":"사고와표현","sec":"04","cr":2,"dept":"교양학부","prof":"마혜정","time":"월5,6,7,8","room":"인문대학 251","cap":"35","cat":"교양필수","id":"ZAB007-04","count":43},{"code":"ZAB007","name":"사고와표현","sec":"05","cr":2,"dept":"교양학부","prof":"마혜정","time":"수1,2,3,4","room":"인문대학 252","cap":"35","cat":"교양필수","id":"ZAB007-05","count":23},{"code":"ZAB007","name":"사고와표현","sec":"06","cr":2,"dept":"교양학부","prof":"오청진","time":"수1,2,3,4","room":"인문대학 341","cap":"35","cat":"교양필수","id":"ZAB007-06","count":29},{"code":"ZAB007","name":"사고와표현","sec":"07","cr":2,"dept":"교양학부","prof":"곽은경","time":"목1,2,3,4","room":"인문대학 255","cap":"35","cat":"교양필수","id":"ZAB007-07","count":35},{"code":"ZAB008","name":"발표와토의","sec":"01","cr":2,"dept":"교양학부","prof":"강지영","time":"수5,6,7,8","room":"인문대학 252","cap":"35","cat":"교양필수","id":"ZAB008-01","count":41},{"code":"ZAB008","name":"발표와토의","sec":"02","cr":2,"dept":"교양학부","prof":"곽윤경","time":"수1,2,3,4","room":"인문대학 251","cap":"35","cat":"교양필수","id":"ZAB008-02","count":21},{"code":"ZAB008","name":"발표와토의","sec":"03","cr":2,"dept":"교양학부","prof":"곽윤경","time":"수5,6,7,8","room":"인문대학 251","cap":"35","cat":"교양필수","id":"ZAB008-03","count":27},{"code":"ZAB008","name":"발표와토의","sec":"04","cr":2,"dept":"교양학부","prof":"김은영","time":"수1,2,3,4","room":"인문대학 255","cap":"35","cat":"교양필수","id":"ZAB008-04","count":33},{"code":"ZAB008","name":"발표와토의","sec":"05","cr":2,"dept":"교양학부","prof":"김은영","time":"수5,6,7,8","room":"인문대학 255","cap":"35","cat":"교양필수","id":"ZAB008-05","count":39},{"code":"ZAB008","name":"발표와토의","sec":"06","cr":2,"dept":"교양학부","prof":"김주석","time":"월1,2,3,4","room":"인문대학 252","cap":"35","cat":"교양필수","id":"ZAB008-06","count":20},{"code":"ZAB008","name":"발표와토의","sec":"07","cr":2,"dept":"교양학부","prof":"김주석","time":"월5,6,7,8","room":"인문대학 252","cap":"35","cat":"교양필수","id":"ZAB008-07","count":26},{"code":"ZAB008","name":"발표와토의","sec":"08","cr":2,"dept":"교양학부","prof":"백애송","time":"월1,2,3,4","room":"인문대학 254","cap":"35","cat":"교양필수","id":"ZAB008-08","count":32},{"code":"ZAB008","name":"발표와토의","sec":"09","cr":2,"dept":"교양학부","prof":"백애송","time":"월5,6,7,8","room":"인문대학 254","cap":"35","cat":"교양필수","id":"ZAB008-09","count":37},{"code":"ZAB008","name":"발표와토의","sec":"10","cr":2,"dept":"교양학부","prof":"김현숙","time":"수1,2,3,4","room":"인문대학 253","cap":"35","cat":"교양필수","id":"ZAB008-10","count":43},{"code":"ZAB008","name":"발표와토의","sec":"11","cr":2,"dept":"교양학부","prof":"김현숙","time":"수5,6,7,8","room":"인문대학 253","cap":"35","cat":"교양필수","id":"ZAB008-11","count":24},{"code":"ZAB008","name":"발표와토의","sec":"12","cr":2,"dept":"교양학부","prof":"공모예정","time":"월5,6,7,8","room":"인문대학 255","cap":"35","cat":"교양필수","id":"ZAB008-12","count":30},{"code":"ZAB008","name":"발표와토의","sec":"13","cr":2,"dept":"교양학부","prof":"공모예정","time":"월9,10,11,12","room":"인문대학 255","cap":"35","cat":"교양필수","id":"ZAB008-13","count":36},{"code":"ZAB008","name":"발표와토의","sec":"14","cr":2,"dept":"교양학부","prof":"공모예정","time":"월13,14,15,16","room":"인문대학 255","cap":"35","cat":"교양필수","id":"ZAB008-14","count":42},{"code":"ZAB008","name":"발표와토의","sec":"15","cr":2,"dept":"교양학부","prof":"백애송","time":"월13,14,15,16","room":"(담양)제5학관 다목적강의실 5312","cap":"35","cat":"교양필수","id":"ZAB008-15","count":22},{"code":"ZAB008","name":"발표와토의","sec":"16","cr":2,"dept":"교양학부","prof":"공모예정","time":"수5,6,7,8","room":"인문대학 254","cap":"35","cat":"교양필수","id":"ZAB008-16","count":28},{"code":"ZAB008","name":"발표와토의","sec":"17","cr":2,"dept":"교양학부","prof":"공모예정","time":"수9,10,11,12","room":"인문대학 254","cap":"35","cat":"교양필수","id":"ZAB008-17","count":34},{"code":"ZAB008","name":"발표와토의","sec":"18","cr":2,"dept":"교양학부","prof":"공모예정","time":"수13,14,15,16","room":"인문대학 254","cap":"35","cat":"교양필수","id":"ZAB008-18","count":40},{"code":"ZAB008","name":"발표와토의","sec":"19","cr":2,"dept":"교양학부","prof":"김은영","time":"월9,10,11,12","room":"(담양)제5학관 다목적강의실 5312","cap":"35","cat":"교양필수","id":"ZAB008-19","count":20},{"code":"ZAB008","name":"발표와토의","sec":"20","cr":2,"dept":"교양학부","prof":"김현숙","time":"월1,2,3,4","room":"인문대학 141","cap":"35","cat":"교양필수","id":"ZAB008-20","count":26},{"code":"ZAB009","name":"글로벌커뮤니케이션영어","sec":"01","cr":2,"dept":"글로벌커뮤니케니션학부\n영어교육과","prof":"이광순(신재)","time":"수1,2,3,4","room":"인문대학 411","cap":"35","cat":"교양필수","id":"ZAB009-01","count":45},{"code":"ZAB009","name":"글로벌커뮤니케이션영어","sec":"02","cr":2,"dept":"글로벌커뮤니케니션학부\n영어교육과","prof":"김선영(영어)","time":"수1,2,3,4","room":"사범관 402","cap":"35","cat":"교양필수","id":"ZAB009-02","count":39},{"code":"ZAB009","name":"글로벌커뮤니케이션영어","sec":"03","cr":2,"dept":"글로벌커뮤니케니션학부\n영어교육과","prof":"김봉규(글로)","time":"수5,6,7,8","room":"인문대학 424","cap":"35","cat":"교양필수","id":"ZAB009-03","count":39},{"code":"ZAB009","name":"글로벌커뮤니케이션영어","sec":"04","cr":2,"dept":"글로벌커뮤니케니션학부\n영어교육과","prof":"김봉규(글로)","time":"수1,2,3,4","room":"인문대학 424","cap":"35","cat":"교양필수","id":"ZAB009-04","count":28},{"code":"ZAB009","name":"글로벌커뮤니케이션영어","sec":"05","cr":2,"dept":"글로벌커뮤니케니션학부\n영어교육과","prof":"Ian Wade Moodie(영어)","time":"수1,2,3,4","room":"사범관 102","cap":"35","cat":"교양필수","id":"ZAB009-05","count":16},{"code":"ZAB010","name":"글로벌커뮤니케이션영어","sec":"06","cr":2,"dept":"글로벌커뮤니케니션학부\n영어교육과","prof":"최재민","time":"월1,2,3,4","room":"사범관 102","cap":"35","cat":"교양필수","id":"ZAB010-06","count":36},{"code":"ZAB011","name":"글로벌커뮤니케이션영어","sec":"07","cr":2,"dept":"글로벌커뮤니케니션학부\n영어교육과","prof":"이영희","time":"월5,6,7,8","room":"인문대학 451","cap":"35","cat":"교양필수","id":"ZAB011-07","count":42},{"code":"ZAB012","name":"글로벌커뮤니케이션영어","sec":"08","cr":2,"dept":"글로벌커뮤니케니션학부\n영어교육과","prof":"Ian Wade Moodie","time":"수5,6,7,8","room":"사범관 102","cap":"35","cat":"교양필수","id":"ZAB012-08","count":23},{"code":"ZAB013","name":"글로벌커뮤니케이션영어","sec":"09","cr":2,"dept":"글로벌커뮤니케니션학부\n영어교육과","prof":"공모예정","time":"수1,2,3,4","room":"인문대학 254","cap":"35","cat":"교양필수","id":"ZAB013-09","count":29},{"code":"ZAB013","name":"글로벌커뮤니케이션영어","sec":"10","cr":2,"dept":"글로벌커뮤니케니션학부\n영어교육과","prof":"최재민","time":"월5,6,7,8","room":"사범관 102","cap":"35","cat":"교양필수","id":"ZAB013-10","count":35},{"code":"ZAB009","name":"글로벌커뮤니케이션영어","sec":"11","cr":2,"dept":"글로벌커뮤니케니션학부\n영어교육과","prof":"김선영(영어)","time":"월5,6,7,8","room":"사범관 402","cap":"35","cat":"교양필수","id":"ZAB009-11","count":26},{"code":"ZAB009","name":"글로벌커뮤니케이션영어","sec":"12","cr":2,"dept":"글로벌커뮤니케니션학부\n영어교육과","prof":"한은지(영어)","time":"월1,2,3,4","room":"(담양)제2호관 미술실 2201","cap":"35","cat":"교양필수","id":"ZAB009-12","count":6},{"code":"ZAB010","name":"수학과문제해결","sec":"01","cr":2,"dept":"수학교육과","prof":"설진환(수학)","time":"월1,2,3,4","room":"사회과학대학/경영대학 1101","cap":"41","cat":"교양필수","id":"ZAB010-01","count":22},{"code":"ZAB010","name":"수학과문제해결","sec":"02","cr":2,"dept":"수학교육과","prof":"안영준(수학)","time":"수5,6,7,8","room":"공과대학2호관 1101","cap":"40","cat":"교양필수","id":"ZAB010-02","count":39},{"code":"ZAB010","name":"수학과문제해결","sec":"03","cr":2,"dept":"수학교육과","prof":"이광호(수학)","time":"월1,2,3,4","room":"공과대학2호관 1101","cap":"40","cat":"교양필수","id":"ZAB010-03","count":41},{"code":"ZAB011","name":"학교에서시작하는시민교육","sec":"00","cr":2,"dept":"사범대학","prof":"허윤희(윤리), 강일국(교육)","time":"수5,6,7,8","room":"인문대학 141","cap":"80","cat":"교양필수","id":"ZAB011-00","count":31},{"code":"ZAB013","name":"화학의이해","sec":"00","cr":2,"dept":"생명·의과학대학","prof":"박시형","time":"수1,2,3,4","room":"자연과학대학1호관 1101","cap":"70","cat":"교양필수","id":"ZAB013-00","count":50},{"code":"ZBA004","name":"심리학의이해","sec":"00","cr":3,"dept":"교양학부","prof":"이고은","time":"수13,14,15,16,17,18","room":"인문대학 341","cap":"60","cat":"교양선택","id":"ZBA004-00","count":53},{"code":"ZBA011","name":"서양의역사와문화","sec":"00","cr":3,"dept":"인문콘텐츠학부","prof":"정재현(인문)","time":"월10,11,12 수13,14,15","room":"인문대학 452","cap":"50","cat":"교양선택","id":"ZBA011-00","count":25},{"code":"ZBA012","name":"전쟁사","sec":"00","cr":3,"dept":"교양학부","prof":"이호재","time":"목3,4,5,6,7,8","room":"인문대학 141","cap":"60","cat":"교양선택","id":"ZBA012-00","count":74},{"code":"ZBA014","name":"전통사회와민속문화","sec":"00","cr":3,"dept":"교양학부","prof":"송기태","time":"목13,14,15,16,17,18","room":"사회과학대학/경영대학 1109","cap":"60","cat":"교양선택","id":"ZBA014-00","count":40},{"code":"ZBA015","name":"기호와인간","sec":"00","cr":3,"dept":"인문콘텐츠학부","prof":"오장근","time":"금13,14,15,16,17,18","room":"인문대학 341","cap":"50","cat":"교양선택","id":"ZBA015-00","count":42},{"code":"ZBA016","name":"종교와인간","sec":"00","cr":3,"dept":"인문콘텐츠학부","prof":"홍석준","time":"수13,14,15,16,17,18","room":"사범관 102","cap":"80","cat":"교양선택","id":"ZBA016-00","count":81},{"code":"ZBA017","name":"남도문화와역사콘텐츠","sec":"00","cr":3,"dept":"인문콘텐츠학부","prof":"최성환(도서)","time":"월13,14,15 수10,11,12","room":"인문대학 452","cap":"60","cat":"교양선택","id":"ZBA017-00","count":36},{"code":"ZBA018","name":"인공지능과예술창작","sec":"00","cr":3,"dept":"컴퓨터학부","prof":"손현승","time":"목1,2,3,4,5,6","room":"공과대학4호관 312","cap":"40","cat":"교양선택","id":"ZBA018-00","count":25},{"code":"ZBA019","name":"문학의이해와감상","sec":"00","cr":3,"dept":"글로벌커뮤니케이션학부","prof":"정나리","time":"화10,11,12 목2,3,4","room":"인문대학 142","cap":"80","cat":"교양선택","id":"ZBA019-00","count":63},{"code":"ZBA020","name":"역사란무엇인가","sec":"00","cr":3,"dept":"인문콘텐츠학부","prof":"나희라(사학)","time":"화13,14,15,16,17,18","room":"인문대학 325","cap":"40","cat":"교양선택","id":"ZBA020-00","count":49},{"code":"ZBA021","name":"문화산업시대의미학","sec":"00","cr":3,"dept":"인문콘텐츠학부","prof":"황국태(문화)","time":"금10,11,12,13,14,15","room":"인문대학 141","cap":"80","cat":"교양선택","id":"ZBA021-00","count":79},{"code":"ZBA022","name":"한국의역사와문화","sec":"00","cr":3,"dept":"인문콘텐츠학부","prof":"박추룡(인문)","time":"화13,14,15 목5,6,7","room":"인문대학 325","cap":"40","cat":"교양선택","id":"ZBA022-00","count":41},{"code":"ZBA025","name":"이미지메이킹","sec":"01","cr":3,"dept":"패션의류학과","prof":"김경선","time":"화13,14,15,16,17,18","room":"생활과학관 1108","cap":"50","cat":"교양선택","id":"ZBA025-01","count":37},{"code":"ZBA025","name":"이미지메이킹","sec":"02","cr":3,"dept":"패션의류학과","prof":"김경선","time":"수13,14,15,16,17,18","room":"생활과학관 1108","cap":"50","cat":"교양선택","id":"ZBA025-02","count":46},{"code":"ZBA026","name":"동양적삶의지혜와모형","sec":"00","cr":3,"dept":"윤리교육과","prof":"황성규(윤리)","time":"월13,14,15,16,17,18","room":"인문대학 341","cap":"80","cat":"교양선택","id":"ZBA026-00","count":87},{"code":"ZBA028","name":"철학의이해","sec":"00","cr":3,"dept":"윤리교육과","prof":"허선혜(윤리)","time":"화13,14,15,16,17,18","room":"사회과학대학/경영대학 3105","cap":"80","cat":"교양선택","id":"ZBA028-00","count":82},{"code":"ZBA134","name":"현대사회와스포츠","sec":"00","cr":2,"dept":"미래설계융합학부","prof":"박성수","time":"월9,10,11,12","room":"체육관 201","cap":"80","cat":"교양선택","id":"ZBA134-00","count":55},{"code":"ZBA131","name":"현대인의건강과라켓운동","sec":"00","cr":3,"dept":"체육학과","prof":"박희석(체육)","time":"목1,2,3,4,5,6","room":"체육관","cap":"35","cat":"교양선택","id":"ZBA131-00","count":41},{"code":"ZBA033","name":"SF단편소설읽기","sec":"00","cr":3,"dept":"국어국문·문예창작학부","prof":"김준현","time":"목13,14,15,16,17,18","room":"인문대학 251","cap":"60","cat":"교양선택","id":"ZBA033-00","count":62},{"code":"ZAB001","name":"합창","sec":"01","cr":2,"dept":"음악공연기획학부","prof":"유기수(음악)","time":"월9,10,11,12","room":"창조관 B101(합창실)","cap":"44","cat":"교양선택","id":"ZAB001-01","count":49},{"code":"ZAB001","name":"합창","sec":"02","cr":2,"dept":"음악공연기획학부","prof":"유기수(음악)","time":"수9,10,11,12","room":"창조관 B101(합창실)","cap":"44","cat":"교양선택","id":"ZAB001-02","count":59},{"code":"ZAB002","name":"음악의이해와감상","sec":"01","cr":2,"dept":"음악공연기획학부","prof":"신지수(음악)","time":"화9,10,11,12","room":"창조관 101(연주홀)","cap":"47","cat":"교양선택","id":"ZAB002-01","count":61},{"code":"ZAB002","name":"음악의이해와감상","sec":"02","cr":2,"dept":"음악공연기획학부","prof":"신지수(음악)","time":"월9,10,11,12","room":"창조관 101(연주홀)","cap":"47","cat":"교양선택","id":"ZAB002-02","count":59},{"code":"ZAB003","name":"미술과표현","sec":"00","cr":2,"dept":"아트앤디자인학부","prof":"이예린(아트)","time":"화13,14,15,16","room":"창조관 104(전산실)","cap":"30","cat":"교양선택","id":"ZAB003-00","count":51},{"code":"ZAB004","name":"현대사회와레포츠","sec":"01","cr":2,"dept":"체육학과","prof":"이승재(체육)","time":"월9,10,11,12","room":"대운동장","cap":"40","cat":"교양선택","id":"ZAB004-01","count":37},{"code":"ZAB004","name":"현대사회와레포츠","sec":"02","cr":2,"dept":"체육학과","prof":"임갑선(체육)","time":"월9,10,11,12","room":"테니스장","cap":"40","cat":"교양선택","id":"ZAB004-02","count":38},{"code":"ZAB004","name":"현대사회와레포츠","sec":"03","cr":2,"dept":"체육학과","prof":"전상완(체육)","time":"월9,10,11,12","room":"체육관","cap":"40","cat":"교양선택","id":"ZAB004-03","count":36},{"code":"ZAB004","name":"현대사회와레포츠","sec":"04","cr":2,"dept":"체육학과","prof":"박희석(체육)","time":"월13,14,15,16","room":"체육관","cap":"41","cat":"교양선택","id":"ZAB004-04","count":49},{"code":"ZAB004","name":"현대사회와레포츠","sec":"05","cr":2,"dept":"체육학과","prof":"심귀철","time":"월9,10,11,12","room":"대운동장","cap":"40","cat":"교양선택","id":"ZAB004-05","count":22},{"code":"ZAB004","name":"현대사회와레포츠","sec":"06","cr":2,"dept":"체육학과","prof":"양철호(체육)","time":"월13,14,15,16","room":"골프장","cap":"40","cat":"교양선택","id":"ZAB004-06","count":37},{"code":"ZAB004","name":"현대사회와레포츠","sec":"07","cr":2,"dept":"체육학과","prof":"박성수(미학)","time":"수9,10,11,12","room":"체육관","cap":"40","cat":"교양선택","id":"ZAB004-07","count":44},{"code":"ZAB004","name":"현대사회와레포츠","sec":"08","cr":2,"dept":"체육학과","prof":"신현모(체육)","time":"화13,14,15,16","room":"체육관","cap":"40","cat":"교양선택","id":"ZAB004-08","count":42},{"code":"ZAB004","name":"현대사회와레포츠","sec":"09","cr":2,"dept":"체육학과","prof":"박동철(체육)","time":"수9,10,11,12","room":"양궁장","cap":"40","cat":"교양선택","id":"ZAB004-09","count":34},{"code":"ZAB004","name":"현대사회와레포츠","sec":"10","cr":2,"dept":"체육학과","prof":"조사랑(체육)","time":"수9,10,11,12","room":"체육관 201","cap":"40","cat":"교양선택","id":"ZAB004-10","count":38},{"code":"ZAB004","name":"현대사회와레포츠","sec":"11","cr":2,"dept":"체육학과","prof":"김경현(체육)","time":"화9,10,11,12","room":"체육관 201","cap":"44","cat":"교양선택","id":"ZAB004-11","count":47},{"code":"ZAB004","name":"현대사회와레포츠","sec":"12","cr":2,"dept":"체육학과","prof":"임갑선(체육)","time":"화9,10,11,12","room":"골프장","cap":"40","cat":"교양선택","id":"ZAB004-12","count":48},{"code":"ZAB004","name":"현대사회와레포츠","sec":"13","cr":2,"dept":"체육학과","prof":"김희태(체육)","time":"화13,14,15,16","room":"체육관 201","cap":"40","cat":"교양선택","id":"ZAB004-13","count":16},{"code":"ZAB004","name":"현대사회와레포츠","sec":"14","cr":2,"dept":"체육학과","prof":"미정","time":"수3,4,5,6","room":"체육관","cap":"40","cat":"교양선택","id":"ZAB004-14","count":24},{"code":"ZBB009","name":"문학을통해본근현대서양사","sec":"00","cr":3,"dept":"영어교육과","prof":"최재민","time":"목13,14,15,16,17,18","room":"인문대학 341","cap":"80","cat":"교양선택","id":"ZBB009-00","count":62},{"code":"ZBB011","name":"중급영문독해","sec":"01","cr":3,"dept":"글로벌커뮤니케이션학부","prof":"황선애(영어)","time":"월5,6,7 수2,3,4","room":"인문대학 141","cap":"40","cat":"교양선택","id":"ZBB011-01","count":21},{"code":"ZBB011","name":"중급영문독해","sec":"02","cr":3,"dept":"글로벌커뮤니케이션학부","prof":"최새님(영어)","time":"화13,14,15 목5,6,7","room":"인문대학 253","cap":"40","cat":"교양선택","id":"ZBB011-02","count":26},{"code":"ZBB011","name":"중급영문독해","sec":"03","cr":3,"dept":"글로벌커뮤니케이션학부","prof":"윤혜연(영어)","time":"월2,3,4 수5,6,7","room":"인문대학 341","cap":"40","cat":"교양선택","id":"ZBB011-03","count":45},{"code":"ZBB012","name":"배낭여행중국어","sec":"00","cr":3,"dept":"글로벌커뮤니케이션학부","prof":"이애리(글로)","time":"수13,14,15,16,17,18","room":"인문대학 251","cap":"40","cat":"교양선택","id":"ZBB012-00","count":45},{"code":"ZBB013","name":"기초생활일본어","sec":"01","cr":3,"dept":"글로벌커뮤니케이션학부","prof":"임시진(글로)","time":"화10,11,12 목2,3,4","room":"인문대학 252","cap":"40","cat":"교양선택","id":"ZBB013-01","count":42},{"code":"ZBB013","name":"기초생활일본어","sec":"02","cr":3,"dept":"글로벌커뮤니케이션학부","prof":"김다미(일어)","time":"월13,14,15 수10,11,12","room":"인문대학 142","cap":"40","cat":"교양선택","id":"ZBB013-02","count":51},{"code":"ZBB013","name":"기초생활일본어","sec":"03","cr":3,"dept":"글로벌커뮤니케이션학부","prof":"정은혜(일어)","time":"월2,3,4 수5,6,7","room":"인문대학 142","cap":"40","cat":"교양선택","id":"ZBB013-03","count":47},{"code":"ZBB013","name":"기초생활일본어","sec":"04","cr":3,"dept":"글로벌커뮤니케이션학부","prof":"정은혜(일어)","time":"월5,6,7 수2,3,4","room":"인문대학 142","cap":"40","cat":"교양선택","id":"ZBB013-04","count":31},{"code":"ZBB014","name":"관광프랑스어2","sec":"00","cr":3,"dept":"교양학부","prof":"김연주","time":"수13,14,15,16,17,18","room":"정보종합센터 106","cap":"40","cat":"교양선택","id":"ZBB014-00","count":34},{"code":"ZBB015","name":"러시아어2","sec":"00","cr":3,"dept":"교양학부","prof":"정리나","time":"월5,6,7 수2,3,4","room":"정보종합센터 106","cap":"40","cat":"교양선택","id":"ZBB015-00","count":41},{"code":"ZBB016","name":"관광독일어","sec":"01","cr":3,"dept":"인문콘텐츠학부","prof":"정영희(문화)","time":"월5,6,7 수2,3,4","room":"인문대학 137","cap":"40","cat":"교양선택","id":"ZBB016-01","count":39},{"code":"ZBB016","name":"관광독일어","sec":"02","cr":3,"dept":"인문콘텐츠학부","prof":"정영희(문화)","time":"월2,3,4 수5,6,7","room":"인문대학 353","cap":"40","cat":"교양선택","id":"ZBB016-02","count":44},{"code":"ZBB017","name":"유학생을위한표준한국어발음연습","sec":"00","cr":3,"dept":"국어국문·문예창작학부","prof":"최분주(국어)","time":"화10,11,12 목2,3,4","room":"인문대학 302","cap":"25","cat":"교양선택","id":"ZBB017-00","count":1},{"code":"ZBB019","name":"국제상거래문화의이해","sec":"00","cr":3,"dept":"경제무역학부","prof":"유병욱","time":"월13,14,15,16,17,18","room":"사회과학대학/경영대학 3106","cap":"80","cat":"교양선택","id":"ZBB019-00","count":78},{"code":"ZBB020","name":"현대사회와언어","sec":"00","cr":3,"dept":"글로벌커뮤니케이션학부","prof":"최재혁(글로)","time":"수13,14,15,16,17,18","room":"인문대학 141","cap":"80","cat":"교양선택","id":"ZBB020-00","count":82},{"code":"ZBB021","name":"초급영문독해","sec":"01","cr":3,"dept":"글로벌커뮤니케이션학부","prof":"김현주(영어)","time":"화13,14,15 목5,6,7","room":"인문대학 251","cap":"40","cat":"교양선택","id":"ZBB021-01","count":50},{"code":"ZBB021","name":"초급영문독해","sec":"02","cr":3,"dept":"글로벌커뮤니케이션학부","prof":"황선애(영어)","time":"월13,14,15 수10,11,12","room":"인문대학 252","cap":"40","cat":"교양선택","id":"ZBB021-02","count":18},{"code":"ZBB021","name":"초급영문독해","sec":"03","cr":3,"dept":"글로벌커뮤니케이션학부","prof":"윤혜연(영어)","time":"월5,6,7 수2,3,4","room":"인문대학 342","cap":"40","cat":"교양선택","id":"ZBB021-03","count":39},{"code":"ZBB022","name":"기초영문법","sec":"01","cr":3,"dept":"글로벌커뮤니케이션학부","prof":"최재혁(글로)","time":"월13,14,15,16,17,18","room":"인문대학 424","cap":"60","cat":"교양선택","id":"ZBB022-01","count":65},{"code":"ZBB022","name":"기초영문법","sec":"02","cr":3,"dept":"글로벌커뮤니케이션학부","prof":"연숙경(영어)","time":"월10,11,12 수13,14,15","room":"인문대학 252","cap":"40","cat":"교양선택","id":"ZBB022-02","count":38},{"code":"ZBB022","name":"기초영문법","sec":"03","cr":3,"dept":"글로벌커뮤니케이션학부","prof":"이광순(신재)","time":"목13,14,15,16,17,18","room":"인문대학 252","cap":"40","cat":"교양선택","id":"ZBB022-03","count":45},{"code":"ZBB023","name":"글로벌문화의이해","sec":"01","cr":3,"dept":"인문콘텐츠학부","prof":"홍석준(인문)","time":"월13,14,15 수10,11,12","room":"사범관 102","cap":"80","cat":"교양선택","id":"ZBB023-01","count":58},{"code":"ZBB023","name":"글로벌문화의이해","sec":"02","cr":3,"dept":"인문콘텐츠학부","prof":"이은종","time":"수1,2,3,4,5,6","room":"(담양)제5학관 강당 5110","cap":"60","cat":"교양선택","id":"ZBB023-02","count":62},{"code":"ZBB024","name":"동양의역사와문화","sec":"00","cr":3,"dept":"인문콘텐츠학부","prof":"유연실(인문)","time":"화10,11,12 목2,3,4","room":"인문대학 325","cap":"43","cat":"교양선택","id":"ZBB024-00","count":47},{"code":"ZBB025","name":"일본만화의역사","sec":"00","cr":3,"dept":"글로벌커뮤니케이션학부","prof":"황영주(글로)","time":"화13,14,15,16,17,18","room":"인문대학 141","cap":"50","cat":"교양선택","id":"ZBB025-00","count":74},{"code":"ZBB026","name":"시청각영어","sec":"01","cr":3,"dept":"글로벌커뮤니케이션학부","prof":"김봉규(글로)","time":"수13,14,15,16,17,18","room":"인문대학 424","cap":"40","cat":"교양선택","id":"ZBB026-01","count":37},{"code":"ZBB026","name":"시청각영어","sec":"02","cr":3,"dept":"글로벌커뮤니케이션학부","prof":"최새님(영어)","time":"화10,11,12 목2,3,4","room":"인문대학 253","cap":"40","cat":"교양선택","id":"ZBB026-02","count":30},{"code":"ZBB026","name":"시청각영어","sec":"03","cr":3,"dept":"글로벌커뮤니케이션학부","prof":"정하나(영어)","time":"월2,3,4 수5,6,7","room":"정보종합센터 205","cap":"40","cat":"교양선택","id":"ZBB026-03","count":49},{"code":"ZBB028","name":"교양영어회화2","sec":"01","cr":3,"dept":"교양학부","prof":"공모예정","time":"월5,6,7 수2,3,4","room":"정보종합센터 204","cap":"40","cat":"교양선택","id":"ZBB028-01","count":24},{"code":"ZBB028","name":"교양영어회화2","sec":"02","cr":3,"dept":"교양학부","prof":"공모예정","time":"월13,14,15 수9,10,11","room":"정보종합센터 204","cap":"40","cat":"교양선택","id":"ZBB028-02","count":31},{"code":"ZBB032","name":"OTT미디어로읽는현대일본","sec":"00","cr":3,"dept":"글로벌커뮤니케이션학부","prof":"이영희(글로)","time":"목13,14,15,16,17,18","room":"인문대학 142","cap":"50","cat":"교양선택","id":"ZBB032-00","count":60},{"code":"ZBB033","name":"디지털콘텐츠와문화읽기","sec":"00","cr":3,"dept":"인문콘텐츠학부","prof":"서재인(인문)","time":"목13,14,15 금10,11,12","room":"인문대학 342","cap":"50","cat":"교양선택","id":"ZBB033-00","count":44},{"code":"ZBC013","name":"젠더와사회","sec":"00","cr":3,"dept":"행정·언론미디어학부","prof":"류도암(행정), 유상미(행정)","time":"월13,14,15,16,17,18","room":"사회과학대학/경영대학 2101","cap":"80","cat":"교양선택","id":"ZBC013-00","count":30},{"code":"ZBC016","name":"생활과법률","sec":"01","cr":3,"dept":"법·경찰학부","prof":"김태운(법)","time":"화13,14,15,16,17,18","room":"사회과학대학/경영대학 3105","cap":"75","cat":"교양선택","id":"ZBC016-01","count":72},{"code":"ZBC016","name":"생활과법률","sec":"02","cr":3,"dept":"법·경찰학부","prof":"안영하","time":"(담양)원격수업 예정","room":"(담양)원격수업 예정","cap":"50","cat":"교양선택","id":"ZBC016-02","count":44},{"code":"ZBC018","name":"도시이야기","sec":"00","cr":3,"dept":"도시계획및조경학부","prof":"성은영(도시)","time":"목2,3,4,5,6,7","room":"사회과학대학/경영대학 1101","cap":"100","cat":"교양선택","id":"ZBC018-00","count":123},{"code":"ZBC137","name":"영화속의법과인권","sec":"00","cr":3,"dept":"법·경찰학부","prof":"김재선(법)","time":"월2,3,4 수5,6,7","room":"사회과학대학/경영대학 2108","cap":"58","cat":"교양선택","id":"ZBC137-00","count":58},{"code":"ZBC020","name":"생활과부동산","sec":"00","cr":3,"dept":"지적학과","prof":"이선구(지적)","time":"월5,6,7 수2,3,4","room":"사회과학대학/경영대학 1108","cap":"80","cat":"교양선택","id":"ZBC020-00","count":89},{"code":"ZBC021","name":"행복한금융경제","sec":"00","cr":3,"dept":"경영학부","prof":"윤선중(경영)","time":"화13,14,15,16,17,18","room":"사회과학대학/경영대학 2101","cap":"80","cat":"교양선택","id":"ZBC021-00","count":82},{"code":"ZBC022","name":"무기체계론","sec":"00","cr":3,"dept":"교양학부","prof":"이호재","time":"목13,14,15,16,17,18","room":"인문대학 141","cap":"60","cat":"교양선택","id":"ZBC022-00","count":61},{"code":"ZBC023","name":"직업의선택과미래설계","sec":"01","cr":3,"dept":"교양학부","prof":"문지원","time":"월13,14,15,16,17,18","room":"자연과학대학1호관 1101","cap":"50","cat":"교양선택","id":"ZBC023-01","count":59},{"code":"ZBC023","name":"직업의선택과미래설계","sec":"02","cr":3,"dept":"교양학부","prof":"이용우","time":"화1,2,3,4,5,6","room":"(담양)제5학관 다목적강의실 5312","cap":"50","cat":"교양선택","id":"ZBC023-02","count":31},{"code":"ZBC023","name":"직업의선택과미래설계","sec":"03","cr":3,"dept":"교양학부","prof":"이용우","time":"목19,20,21,22,23,24","room":"(담양)제3학관 토목환경설계실 3206","cap":"50","cat":"교양선택","id":"ZBC023-03","count":40},{"code":"ZBC136","name":"자기이해와진로설계","sec":"01","cr":2,"dept":"교양학부","prof":"문지원","time":"월9,10,11,12","room":"자연과학대학1호관 1101","cap":"40","cat":"교양선택","id":"ZBC136-01","count":38},{"code":"ZBC136","name":"자기이해와진로설계","sec":"02","cr":2,"dept":"교양학부","prof":"김보령","time":"화5,6,7,8","room":"인문대학 254","cap":"40","cat":"교양선택","id":"ZBC136-02","count":45},{"code":"ZBC136","name":"자기이해와진로설계","sec":"03","cr":2,"dept":"교양학부","prof":"김보령","time":"화9,10,11,12","room":"인문대학 254","cap":"40","cat":"교양선택","id":"ZBC136-03","count":23},{"code":"ZBC025","name":"글로벌경제의이해","sec":"00","cr":3,"dept":"경제무역학부","prof":"조무성(경제)","time":"월5,6,7 수2,3,4","room":"사회과학대학/경영대학 1101","cap":"80","cat":"교양선택","id":"ZBC025-00","count":41},{"code":"ZBC026","name":"조경과문화","sec":"00","cr":3,"dept":"도시계획및조경학부","prof":"남진보(도시)","time":"화13,14,15,16,17,18","room":"공과대학2호관 1101","cap":"67","cat":"교양선택","id":"ZBC026-00","count":97},{"code":"ZBC029","name":"정의란무엇인가","sec":"00","cr":3,"dept":"윤리교육과","prof":"조주현(윤리), 남정아(법)","time":"목1,2,3,4,5,6","room":"사범관 102","cap":"80","cat":"교양선택","id":"ZBC029-00","count":76},{"code":"ZBC033","name":"부동산심리학","sec":"00","cr":3,"dept":"교양학부","prof":"박성현,이고은","time":"월13,14,15,16,17,18","room":"사회과학대학/경영대학 1101","cap":"60","cat":"교양선택","id":"ZBC033-00","count":75},{"code":"ZBC035","name":"전공설계세미나","sec":"01","cr":3,"dept":"자율전공학부","prof":"마일환","time":"화13,14,15,16,17,18","room":"인문대학 255","cap":"자과:60\n타과:10","cat":"교양선택","id":"ZBC035-01","count":null},{"code":"ZBC035","name":"전공설계세미나","sec":"02","cr":3,"dept":"자율전공학부","prof":"박찬영","time":"화13,14,15,16,17,18","room":"인문대학 342","cap":"자과:60\n타과:10","cat":"교양선택","id":"ZBC035-02","count":null},{"code":"ZBC036","name":"봉사활동 I","sec":"00","cr":1,"dept":"학생지원과","prof":"최정민","time":"금13,14","room":"사회과학대학/경영대학 1109","cap":"80","cat":"교양선택","id":"ZBC036-00","count":82},{"code":"ZBC037","name":"봉사활동 II","sec":"00","cr":1,"dept":"학생지원과","prof":"최정민","time":"금15,16","room":"사회과학대학/경영대학 1109","cap":"60","cat":"교양선택","id":"ZBC037-00","count":72},{"code":"ZBC038","name":"봉사활동 III","sec":"00","cr":1,"dept":"학생지원과","prof":"최정민","time":"금17,18","room":"사회과학대학/경영대학 1109","cap":"30","cat":"교양선택","id":"ZBC038-00","count":19},{"code":"ZBC132","name":"리더십","sec":"01","cr":3,"dept":"교양학부","prof":"홍은영","time":"수13,14,15,16,17,18","room":"인문대학 342","cap":"60","cat":"교양선택","id":"ZBC132-01","count":49},{"code":"ZBC132","name":"리더십","sec":"02","cr":3,"dept":"교양학부","prof":"이은종","time":"목1,2,3,4,5,6","room":"(담양)제5학관 다목적강의실 5312","cap":"60","cat":"교양선택","id":"ZBC132-02","count":59},{"code":"ZBC142","name":"AI시대처음만나는사회학","sec":"00","cr":3,"dept":"교양학부","prof":"홍은영","time":"월13,14,15,16,17,18","room":"사회과학대학/경영대학 1109","cap":"60","cat":"교양선택","id":"ZBC142-00","count":69},{"code":"ZBC139","name":"한국고전문학과콘텐츠활용","sec":"00","cr":3,"dept":"교양학부","prof":"강지영","time":"목13,14,15,16,17,18","room":"사회과학대학/경영대학 2101","cap":"60","cat":"교양선택","id":"ZBC139-00","count":35},{"code":"ZBC134","name":"아웃도어스포츠캠핑","sec":"00","cr":3,"dept":"체육학과","prof":"전상완(체육), 김경현(체육)","time":"화13,14,15,16,17,18","room":"체육관 302","cap":"50","cat":"교양선택","id":"ZBC134-00","count":54},{"code":"ZBD002","name":"과학철학의이해","sec":"00","cr":3,"dept":"교양학부","prof":"강형구","time":"목13,14,15,16,17,18","room":"인문대학 142","cap":"60","cat":"교양선택","id":"ZBD002-00","count":56},{"code":"ZBD005","name":"환경과인간","sec":"00","cr":3,"dept":"환경교육과","prof":"최재웅(환경)","time":"화13,14,15,16,17,18","room":"자연과학대학1호관 1101","cap":"65","cat":"교양선택","id":"ZBD005-00","count":58},{"code":"ZBD006","name":"원예와함께하는건강한삶","sec":"00","cr":3,"dept":"원예산림학부","prof":"나해영","time":"월13,14,15,16,17,18","room":"생활과학관 1108","cap":"50","cat":"교양선택","id":"ZBD006-00","count":27},{"code":"ZBD007","name":"섬생태환경의이해","sec":"00","cr":3,"dept":"교양학부","prof":"김재은","time":"월13,14,15,16,17,18","room":"인문대학 141","cap":"60","cat":"교양선택","id":"ZBD007-00","count":43},{"code":"ZBD008","name":"수학과문화","sec":"00","cr":3,"dept":"수학교육과","prof":"이헌수(수학)","time":"미지정","room":"미지정","cap":"69","cat":"교양선택","id":"ZBD008-00","count":72},{"code":"ZBD009","name":"건강한삶과의약","sec":"00","cr":3,"dept":"약학과","prof":"김기현(약학)","time":"화13,14,15,16,17,18","room":"자연과학대학1호관 2101","cap":"80","cat":"교양선택","id":"ZBD009-00","count":95},{"code":"ZBD011","name":"기후변화와소비자의화학","sec":"00","cr":3,"dept":"에너지화학공학과","prof":"이윤종(에너)","time":"목13,14,15,16,17,18","room":"자연과학대학1호관 2101","cap":"80","cat":"교양선택","id":"ZBD011-00","count":88},{"code":"ZBD015","name":"생활속의생명과학","sec":"00","cr":3,"dept":"식품·제약공학부","prof":"서승석","time":"화10,11,12 목2,3,4","room":"자연과학대학1호관 1101","cap":"80","cat":"교양선택","id":"ZBD015-00","count":53},{"code":"ZBD018","name":"바다의신비","sec":"00","cr":3,"dept":"수산생명의학과","prof":"박찬선","time":"월13,14,15,16,17,18","room":"자연과학대학1호관 2101","cap":"100","cat":"교양선택","id":"ZBD018-00","count":83},{"code":"ZBD028","name":"생태전환과생물문화다양성","sec":"00","cr":3,"dept":"교양학부","prof":"김재은","time":"화13,14,15,16,17,18","room":"사회과학대학/경영대학 1101","cap":"60","cat":"교양선택","id":"ZBD028-00","count":60},{"code":"ZBD024","name":"과학기술의역사적진화","sec":"01","cr":3,"dept":"교양학부","prof":"강형구","time":"수13,14,15,16,17,18","room":"인문대학 142","cap":"60","cat":"교양선택","id":"ZBD024-01","count":70},{"code":"ZBD024","name":"과학기술의역사적진화","sec":"02","cr":3,"dept":"교양학부","prof":"이용우","time":"목9,10,11,12,13,14","room":"(담양)제5학관 강당 5110","cap":"60","cat":"교양선택","id":"ZBD024-02","count":37},{"code":"ZBE008","name":"섬문화스토리텔링","sec":"00","cr":3,"dept":"교양학부","prof":"김경옥","time":"목13,14,15,16,17,18","room":"사회과학대학/경영대학 3106","cap":"60","cat":"교양선택","id":"ZBE008-00","count":47},{"code":"ZBE010","name":"차세대해양정책리더","sec":"00","cr":3,"dept":"교양학부","prof":"박성현","time":"목13,14,15,16,17,18","room":"사회과학대학/경영대학 1101","cap":"60","cat":"교양선택","id":"ZBE010-00","count":57},{"code":"ZBE011","name":"세계화와한국","sec":"00","cr":3,"dept":"행정·언론미디어학부, 경제무역학부","prof":"김영태\n장시복","time":"수13,14,15,16,17,18","room":"사회과학대학/경영대학 1109","cap":"80","cat":"교양선택","id":"ZBE011-00","count":90},{"code":"ZBE012","name":"생활속의위험과보험의이해","sec":"00","cr":3,"dept":"경영학부","prof":"이황주(경영)","time":"월13,14,15,16,17,18","room":"사회과학대학/경영대학 2102-1","cap":"38","cat":"교양선택","id":"ZBE012-00","count":38},{"code":"ZBE013","name":"인공지능사회와인간","sec":"00","cr":3,"dept":"컴퓨터학부","prof":"이재홍(교양)","time":"목1,2,3,4,5,6","room":"(담양)제5호관 멀티미디어실 5312","cap":"20","cat":"교양선택","id":"ZBE013-00","count":8},{"code":"ZBE014","name":"영화로보는미래기술","sec":"01","cr":3,"dept":"인공지능공학과","prof":"이연우(인공)","time":"월13,14,15,16,17,18","room":"공과대학4호관 413","cap":"31","cat":"교양선택","id":"ZBE014-01","count":44},{"code":"ZBE014","name":"영화로보는미래기술","sec":"02","cr":3,"dept":"인공지능공학과","prof":"이은종(교양)","time":"화9,10,11,12,13,14","room":"(담양)제5호관 강당 5110","cap":"60","cat":"교양선택","id":"ZBE014-02","count":17},{"code":"ZBE019","name":"컴퓨터적사고","sec":"00","cr":3,"dept":"컴퓨터학부","prof":"최종명","time":"목13,14,15,16,17,18","room":"공과대학4호관 312","cap":"40","cat":"교양선택","id":"ZBE019-00","count":50},{"code":"ZBE135","name":"AI활용코딩연습","sec":"00","cr":1,"dept":"컴퓨터학부","prof":"이영호","time":"","room":"","cap":"자과20","cat":"교양선택","id":"ZBE135-00","count":null},{"code":"ZBE022","name":"도서해양의이해","sec":"00","cr":3,"dept":"교양학부","prof":"박성현,송기태,홍선기","time":"수13,14,15,16,17,18","room":"사회과학대학/경영대학 2101","cap":"60","cat":"교양선택","id":"ZBE022-00","count":51},{"code":"ZBE130","name":"자기마케팅과퍼스널브랜딩","sec":"00","cr":3,"dept":"국어국문·문예창작학부","prof":"유지선","time":"월13,14,15,16,17,18","room":"인문대학 251","cap":"60","cat":"교양선택","id":"ZBE130-00","count":61},{"code":"ZBE132","name":"인공지능의인문학적성찰","sec":"00","cr":3,"dept":"교양학부","prof":"강형구","time":"원격수업 예정","room":"원격수업 예정","cap":"60","cat":"교양선택","id":"ZBE132-00","count":71},{"code":"ZBE134","name":"AI디지털크리에이터","sec":"00","cr":3,"dept":"교양학부","prof":"이재홍","time":"화1,2,3,4,5,6","room":"(담양)제5학관 멀티미디어실 5313","cap":"30","cat":"교양선택","id":"ZBE134-00","count":19},{"code":"10280","name":"생활속의안전","sec":"00","cr":3,"dept":"열린사이버대학(OCU)","prof":"김태구","time":"","room":"","cap":"0","cat":"OCU교과목(교양선택)","id":"10280-00","count":0},{"code":"A10052","name":"생활과화학","sec":"00","cr":3,"dept":"열린사이버대학(OCU)","prof":"강사(교육)","time":"미지정","room":"미지정","cap":"138","cat":"OCU교과목(교양선택)","id":"A10052-00","count":1},{"code":"A10558","name":"컴퓨터보안과활용","sec":"00","cr":3,"dept":"열린사이버대학(OCU)","prof":"전정훈","time":"","room":"","cap":"0","cat":"OCU교과목(교양선택)","id":"A10558-00","count":0},{"code":"A10738","name":"기초워드문서작성법","sec":"00","cr":3,"dept":"열린사이버대학(OCU)","prof":"강사(교육)","time":"미지정","room":"미지정","cap":"138","cat":"OCU교과목(교양선택)","id":"A10738-00","count":3},{"code":"10574","name":"마음을읽어주는미술치료","sec":"00","cr":3,"dept":"열린사이버대학(OCU)","prof":"강사(교육)","time":"미지정","room":"미지정","cap":"220","cat":"OCU교과목(교양선택)","id":"10574-00","count":79},{"code":"10615","name":"문화콘텐츠와창의성","sec":"00","cr":3,"dept":"열린사이버대학(OCU)","prof":"강사(교육)","time":"미지정","room":"미지정","cap":"220","cat":"OCU교과목(교양선택)","id":"10615-00","count":7},{"code":"10512","name":"전통한옥의아름다움","sec":"00","cr":3,"dept":"열린사이버대학(OCU)","prof":"서정호","time":"","room":"","cap":"200","cat":"OCU교과목(교양선택)","id":"10512-00","count":218},{"code":"10601","name":"(집중이수)춤의이해","sec":"00","cr":3,"dept":"열린사이버대학(OCU)","prof":"양진숙","time":"","room":"","cap":"200","cat":"OCU교과목(교양선택)","id":"10601-00","count":106},{"code":"A10255","name":"테마로보는유럽문화기행","sec":"00","cr":3,"dept":"열린사이버대학(OCU)","prof":"김원","time":"","room":"","cap":"0","cat":"OCU교과목(교양선택)","id":"A10255-00","count":0},{"code":"A10283","name":"식생활과건강","sec":"00","cr":3,"dept":"열린사이버대학(OCU)","prof":"강사(교육)","time":"미지정","room":"미지정","cap":"138","cat":"OCU교과목(교양선택)","id":"A10283-00","count":5},{"code":"A10448","name":"(집중이수)푸드코디네이션개론","sec":"00","cr":3,"dept":"열린사이버대학(OCU)","prof":"이인선","time":"","room":"","cap":"0","cat":"OCU교과목(교양선택)","id":"A10448-00","count":0},{"code":"A10506","name":"뮤지컬영화감상과이해","sec":"00","cr":3,"dept":"열린사이버대학(OCU)","prof":"강사(교육)","time":"미지정","room":"미지정","cap":"138","cat":"OCU교과목(교양선택)","id":"A10506-00","count":7},{"code":"A10594","name":"배낭여행의이해","sec":"00","cr":3,"dept":"열린사이버대학(OCU)","prof":"강사(교육)","time":"미지정","room":"미지정","cap":"138","cat":"OCU교과목(교양선택)","id":"A10594-00","count":1},{"code":"A10746","name":"이야기로치유하기","sec":"00","cr":3,"dept":"열린사이버대학(OCU)","prof":"강사(교육)","time":"미지정","room":"미지정","cap":"138","cat":"OCU교과목(교양선택)","id":"A10746-00","count":6},{"code":"10557","name":"지중해문화산책","sec":"00","cr":3,"dept":"열린사이버대학(OCU)","prof":"강사(교육)","time":"미지정","room":"미지정","cap":"220","cat":"OCU교과목(교양선택)","id":"10557-00","count":18},{"code":"10301","name":"힌두교와인도문화","sec":"00","cr":3,"dept":"열린사이버대학(OCU)","prof":"강사(교육)","time":"미지정","room":"미지정","cap":"220","cat":"OCU교과목(교양선택)","id":"10301-00","count":5},{"code":"10466","name":"결혼과가족","sec":"00","cr":3,"dept":"열린사이버대학(OCU)","prof":"김영희","time":"","room":"","cap":"200","cat":"OCU교과목(교양선택)","id":"10466-00","count":120},{"code":"10483","name":"(집중이수)경찰과사회","sec":"00","cr":3,"dept":"열린사이버대학(OCU)","prof":"정의롬","time":"","room":"","cap":"200","cat":"OCU교과목(교양선택)","id":"10483-00","count":154},{"code":"10468","name":"범죄와범죄심리","sec":"00","cr":3,"dept":"열린사이버대학(OCU)","prof":"오윤성","time":"","room":"","cap":"200","cat":"OCU교과목(교양선택)","id":"10468-00","count":188},{"code":"10552","name":"생활속의심리학","sec":"00","cr":3,"dept":"열린사이버대학(OCU)","prof":"강사(교육)","time":"미지정","room":"미지정","cap":"220","cat":"OCU교과목(교양선택)","id":"10552-00","count":83},{"code":"A10086","name":"영화속의법률사례","sec":"00","cr":3,"dept":"열린사이버대학(OCU)","prof":"강사(교육)","time":"미지정","room":"미지정","cap":"138","cat":"OCU교과목(교양선택)","id":"A10086-00","count":2},{"code":"A10422","name":"피부와생활건강","sec":"00","cr":3,"dept":"열린사이버대학(OCU)","prof":"이성열","time":"","room":"","cap":"0","cat":"OCU교과목(교양선택)","id":"A10422-00","count":0},{"code":"A10469","name":"사례로배우는생활마케팅","sec":"00","cr":3,"dept":"열린사이버대학(OCU)","prof":"권기대","time":"","room":"","cap":"0","cat":"OCU교과목(교양선택)","id":"A10469-00","count":0},{"code":"A10562","name":"한일관계의이해","sec":"00","cr":3,"dept":"열린사이버대학(OCU)","prof":"손기섭","time":"","room":"","cap":"0","cat":"OCU교과목(교양선택)","id":"A10562-00","count":0},{"code":"A10693","name":"글로벌시장과비즈니스이해","sec":"00","cr":3,"dept":"열린사이버대학(OCU)","prof":"한상곤","time":"","room":"","cap":"0","cat":"OCU교과목(교양선택)","id":"A10693-00","count":0},{"code":"A10735","name":"나를찾는행복레슨","sec":"00","cr":3,"dept":"열린사이버대학(OCU)","prof":"김진호","time":"","room":"","cap":"0","cat":"OCU교과목(교양선택)","id":"A10735-00","count":0},{"code":"A10767","name":"행복한삶과존엄한죽음","sec":"00","cr":3,"dept":"열린사이버대학(OCU)","prof":"조현","time":"","room":"","cap":"0","cat":"OCU교과목(교양선택)","id":"A10767-00","count":0},{"code":"A10784","name":"(집중이수)부자들의성공심리학","sec":"00","cr":3,"dept":"열린사이버대학(OCU)","prof":"이정규","time":"","room":"","cap":"0","cat":"OCU교과목(교양선택)","id":"A10784-00","count":0},{"code":"10554","name":"인문학과자기경영의만남","sec":"00","cr":3,"dept":"열린사이버대학(OCU)","prof":"김영미","time":"","room":"","cap":"0","cat":"OCU교과목(교양선택)","id":"10554-00","count":0},{"code":"ZGA003","name":"아카데믹잉글리쉬리딩 II","sec":"00","cr":3,"dept":"글로벌학부","prof":"한진희","time":"화2,3,4,5,6,7","room":"사회과학대학/경영대학 3108","cap":"12","cat":"글로벌학부","id":"ZGA003-00","count":7},{"code":"ZGA005","name":"아카데믹잉글리쉬라이팅II","sec":"00","cr":3,"dept":"글로벌학부","prof":"한진희","time":"수2,3,4,5,6,7","room":"사회과학대학/경영대학 3108","cap":"12","cat":"글로벌학부","id":"ZGA005-00","count":9},{"code":"ZGA007","name":"아카데믹잉글리쉬리스닝II","sec":"00","cr":3,"dept":"글로벌학부","prof":"방지현","time":"화10,11,12,13,14,15","room":"정보종합센터 105","cap":"12","cat":"글로벌학부","id":"ZGA007-00","count":12},{"code":"ZGA009","name":"아카데멕잉글리쉬스피킹II","sec":"00","cr":3,"dept":"글로벌학부","prof":"Wright Jocelyn","time":"월10,11,12 수10,11,12","room":"인문대학 455","cap":"12","cat":"글로벌학부","id":"ZGA009-00","count":14},{"code":"ZGA010","name":"소프트웨어와인공지능을활용한글쓰기","sec":"00","cr":3,"dept":"글로벌학부","prof":"김현주","time":"목9,10,11,12,13,14","room":"정보종합센터 105","cap":"12","cat":"글로벌학부","id":"ZGA010-00","count":7},{"code":"ZGA011","name":"유학생을위한외국사회문화의이해","sec":"00","cr":3,"dept":"글로벌학부","prof":"이광순","time":"금2,3,4,5,6,7","room":"정보종합센터 105","cap":"12","cat":"글로벌학부","id":"ZGA011-00","count":9},{"code":"ZGB005","name":"유학생을위한한국어고급문법표현연습","sec":"00","cr":3,"dept":"글로벌학부","prof":"김지영","time":"월9,10,11,12,13,14","room":"정보종합센터 105","cap":"1","cat":"글로벌학부","id":"ZGB005-00","count":1},{"code":"ZGB006","name":"유학생을위한한국어고급회화연습","sec":"00","cr":3,"dept":"글로벌학부","prof":"한진희","time":"목2,3,4,5,6,7","room":"정보종합센터 105","cap":"1","cat":"글로벌학부","id":"ZGB006-00","count":1},{"code":"ZGB007","name":"유학생을위한한국어이해심화연습","sec":"00","cr":3,"dept":"글로벌학부","prof":"한진희","time":"금2,3,4,5,6,7","room":"사회과학대학/경영대학 3108","cap":"1","cat":"글로벌학부","id":"ZGB007-00","count":1},{"code":"ZGB008","name":"유학생을위한한국어표현심화연습","sec":"00","cr":3,"dept":"글로벌학부","prof":"김지영","time":"월1,2,3,4,5,6","room":"사회과학대학/경영대학 3108","cap":"1","cat":"글로벌학부","id":"ZGB008-00","count":1},{"code":"ZGB009","name":"유학생을위한한국어와문화탐구","sec":"00","cr":3,"dept":"글로벌학부","prof":"곽윤경","time":"수9,10,11,12,13,14","room":"정보종합센터 105","cap":"1","cat":"글로벌학부","id":"ZGB009-00","count":1},{"code":"ZGB010","name":"유학생을위한표준한국어발음연습","sec":"00","cr":3,"dept":"글로벌학부","prof":"오청진","time":"화2,3,4,5,6,7","room":"정보종합센터 105","cap":"1","cat":"글로벌학부","id":"ZGB010-00","count":1},{"code":"ZBK001","name":"지역과대학","sec":"00","cr":2,"dept":"글로벌학부 글로벌한국학전공","prof":"","time":"","room":"","cap":"","cat":"글로벌학부","id":"ZBK001-00","count":null},{"code":"ZBK002","name":"전공탐색","sec":"00","cr":3,"dept":"글로벌학부 글로벌한국학전공","prof":"","time":"","room":"","cap":"","cat":"글로벌학부","id":"ZBK002-00","count":null},{"code":"ZBK003","name":"AI활용문서콘텐츠","sec":"00","cr":3,"dept":"글로벌학부 글로벌한국학전공","prof":"","time":"","room":"","cap":"","cat":"글로벌학부","id":"ZBK003-00","count":null},{"code":"ZBK004","name":"글로벌해양문화","sec":"00","cr":3,"dept":"글로벌학부 글로벌한국학전공","prof":"","time":"","room":"","cap":"","cat":"글로벌학부","id":"ZBK004-00","count":null},{"code":"ZEA001","name":"공학문서작성과의사소통","sec":"01","cr":3,"dept":"공과대학","prof":"김한나(전기)","time":"목2,3,4,5,6,7","room":"교수회관 202","cap":"40","cat":"전문교양","id":"ZEA001-01","count":37},{"code":"ZEA001","name":"공학문서작성과의사소통","sec":"02","cr":3,"dept":"공과대학","prof":"김한나(전기)","time":"금2,3,4,5,6,7","room":"교수회관 202","cap":"41","cat":"전문교양","id":"ZEA001-02","count":40},{"code":"ZEA002","name":"공학윤리와사회","sec":"01","cr":3,"dept":"공과대학","prof":"임도연","time":"수13,14,15,16,17,18","room":"공과대학 4공학관 101호","cap":"","cat":"전문교양","id":"ZEA002-01","count":null},{"code":"ZEA003","name":"의사소통과기초영어","sec":"01","cr":3,"dept":"글로벌커뮤니케이션학부","prof":"윤수미(영어)","time":"목13,14,15 금10,11,12","room":"공과대학4호관 412","cap":"40","cat":"전문교양","id":"ZEA003-01","count":43},{"code":"ZEA003","name":"의사소통과기초영어","sec":"02","cr":3,"dept":"글로벌커뮤니케이션학부","prof":"박지현(영어)","time":"목13,14,15 금10,11,12","room":"공과대학4호관 516","cap":"40","cat":"전문교양","id":"ZEA003-02","count":34},{"code":"ZEA003","name":"의사소통과기초영어","sec":"03","cr":3,"dept":"글로벌커뮤니케이션학부","prof":"전난숙(영어)","time":"목13,14,15 금10,11,12","room":"공과대학4호관 113","cap":"40","cat":"전문교양","id":"ZEA003-03","count":20},{"code":"ZEA003","name":"의사소통과기초영어","sec":"04","cr":3,"dept":"글로벌커뮤니케이션학부","prof":"정소영(영어)","time":"목13,14,15 금10,11,12","room":"공과대학4호관 116","cap":"42","cat":"전문교양","id":"ZEA003-04","count":6},{"code":"ZEA004","name":"의사소통과중급영어","sec":"01","cr":3,"dept":"글로벌커뮤니케이션학부","prof":"정소영(영어)","time":"목10,11,12 금13,14,15","room":"공과대학2호관 4113","cap":"40","cat":"전문교양","id":"ZEA004-01","count":42},{"code":"ZEA004","name":"의사소통과중급영어","sec":"02","cr":3,"dept":"글로벌커뮤니케이션학부","prof":"황혜리(영어)","time":"목10,11,12 금13,14,15","room":"공과대학2호관 4115","cap":"40","cat":"전문교양","id":"ZEA004-02","count":41},{"code":"ZEA005","name":"취업과창업전략","sec":"01","cr":3,"dept":"공과대학","prof":"정영미(컴퓨)","time":"화13,14,15 목5,6,7","room":"공과대학4호관 313","cap":"40","cat":"전문교양","id":"ZEA005-01","count":28},{"code":"ZEA005","name":"취업과창업전략","sec":"02","cr":3,"dept":"공과대학","prof":"서종현(반도)","time":"화13,14,15,16,17,18","room":"자연과학대학1호관 2111","cap":"42","cat":"전문교양","id":"ZEA005-02","count":29},{"code":"EDU900","name":"교육사회","sec":"01","cr":2,"dept":"교육학과","prof":"이동은","time":"화 5,6,7,8","room":"사범대학(B40) 408","cap":"30","cat":"교직교과목","id":"EDU900-01","count":25},{"code":"EDU900","name":"교육사회","sec":"02","cr":2,"dept":"교육학과","prof":"이동은","time":"수 1,2,3,4","room":"사범대학(B40) 408","cap":"30","cat":"교직교과목","id":"EDU900-02","count":30},{"code":"EDU905","name":"교육철학및교육사","sec":"01","cr":2,"dept":"교육학과","prof":"김희봉","time":"월 5,6,7,8","room":"사범대학(B40) 408","cap":"30","cat":"교직교과목","id":"EDU905-01","count":35},{"code":"EDU905","name":"교육철학및교육사","sec":"02","cr":2,"dept":"교육학과","prof":"김희봉","time":"수 5,6,7,8","room":"사범대학(B40) 408","cap":"30","cat":"교직교과목","id":"EDU905-02","count":18},{"code":"EDU904","name":"교육과정","sec":"01","cr":2,"dept":"교육학과","prof":"장성민","time":"월 1,2,3,4","room":"사범대학(B40) 401","cap":"30","cat":"교직교과목","id":"EDU904-01","count":23},{"code":"EDU904","name":"교육과정","sec":"02","cr":2,"dept":"교육학과","prof":"장성민","time":"월 5,6,7,8","room":"사범대학(B40) 401","cap":"30","cat":"교직교과목","id":"EDU904-02","count":28},{"code":"EDU904","name":"교육과정","sec":"03","cr":2,"dept":"교육학과","prof":"장성민","time":"월 9,10,11,12","room":"사범대학(B40) 401","cap":"30","cat":"교직교과목","id":"EDU904-03","count":34},{"code":"EDU906","name":"교육평가","sec":"01","cr":2,"dept":"교육학과","prof":"김효원","time":"금 1,2,3,4","room":"사범대학(B40) 408","cap":"30","cat":"교직교과목","id":"EDU906-01","count":17},{"code":"EDU906","name":"교육평가","sec":"02","cr":2,"dept":"교육학과","prof":"김효원","time":"금 5,6,7,8","room":"사범대학(B40) 408","cap":"30","cat":"교직교과목","id":"EDU906-02","count":22},{"code":"EDU907","name":"디지털교육","sec":"01","cr":1,"dept":"교육학과","prof":"김세민","time":"금 5,6","room":"사범대학(B40) 401","cap":"30","cat":"교직교과목","id":"EDU907-01","count":27},{"code":"EDU907","name":"디지털교육","sec":"02","cr":1,"dept":"교육학과","prof":"김세민","time":"금 3,4","room":"사범대학(B40) 401","cap":"30","cat":"교직교과목","id":"EDU907-02","count":32},{"code":"EDU907","name":"디지털교육","sec":"03","cr":1,"dept":"교육학과","prof":"김세민","time":"금 7,8","room":"사범대학(B40) 401","cap":"30","cat":"교직교과목","id":"EDU907-03","count":37},{"code":"EDU910","name":"교육행정및교육경영","sec":"01","cr":2,"dept":"교육학과","prof":"김지선","time":"월 9,10,11,12","room":"사범대학(B40) 408","cap":"30","cat":"교직교과목","id":"EDU910-01","count":20},{"code":"EDU910","name":"교육행정및교육경영","sec":"02","cr":2,"dept":"교육학과","prof":"김지선","time":"월 5,6,7,8","room":"사범대학(B40) 403","cap":"30","cat":"교직교과목","id":"EDU910-02","count":26},{"code":"EDU910","name":"교육행정및교육경영","sec":"03","cr":2,"dept":"교육학과","prof":"김지선","time":"수 5,6,7,8","room":"사범대학(B40) 401","cap":"30","cat":"교직교과목","id":"EDU910-03","count":31},{"code":"EDU911","name":"교직실무","sec":"01","cr":1,"dept":"교육학과","prof":"정주선","time":"금 1,2","room":"사범대학(B40) 102","cap":"30","cat":"교직교과목","id":"EDU911-01","count":36},{"code":"EDU911","name":"교직실무","sec":"02","cr":1,"dept":"교육학과","prof":"정주선","time":"금 3,4","room":"사범대학(B40) 102","cap":"30","cat":"교직교과목","id":"EDU911-02","count":19},{"code":"EDU911","name":"교직실무","sec":"03","cr":1,"dept":"교육학과","prof":"정주선","time":"금 5,6","room":"사범대학(B40) 102","cap":"30","cat":"교직교과목","id":"EDU911-03","count":24},{"code":"EDU914","name":"교직실무","sec":"00","cr":2,"dept":"교육학과","prof":"민형덕","time":"목 5,6,7,8","room":"사범대학(B40) 401","cap":"30","cat":"교직교과목","id":"EDU914-00","count":29},{"code":"CA926","name":"교육봉사활동","sec":"00","cr":2,"dept":"교육학과","prof":"김누리","time":"-","room":"-","cap":"50","cat":"교직교과목","id":"CA926-00","count":57},{"code":"CGM002","name":"다문화사회연구","sec":"00","cr":3,"dept":"다문화사회교육\n(교육학과)","prof":"이동은","time":"목 13,14,15,16,17,18","room":"사범대학(B40) 220","cap":"20","cat":"융합전공","id":"CGM002-00","count":12},{"code":"OC193","name":"다문화콘텐츠제작","sec":"00","cr":3,"dept":"다문화사회교육\n(교육학과)","prof":"강일국","time":"월 19,20,21,22,23,24","room":"사범대학(B40) 220","cap":"20","cat":"융합전공","id":"OC193-00","count":15},{"code":"CGM012","name":"글로컬문화와콘텐츠의이해","sec":"00","cr":3,"dept":"중화권인문경제\n(동아시아문화전공)","prof":"","time":"","room":"","cap":"10","cat":"융합전공","id":"CGM012-00","count":9},{"code":"ZZA009","name":"안전및조직관리사례연구","sec":"01","cr":3,"dept":"단대없음\n학군단","prof":"강사","time":"목13,14,15,16,17,18 \n금13,14,15,16,17,18","room":"학군단 101","cap":"16","cat":"학군단","id":"ZZA009-01","count":17},{"code":"ZZA009","name":"안전및조직관리사례연구","sec":"02","cr":3,"dept":"단대없음\n학군단","prof":"강사","time":"화19,20,21,22,23,24               목19,20,21,22,23,24","room":"학군단 201","cap":"16","cat":"학군단","id":"ZZA009-02","count":8},{"code":"ZZ984","name":"조직리더십사례연구","sec":"01","cr":3,"dept":"단대없음\n학군단","prof":"강사","time":"목13,14,15,16,17,18 \n금13,14,15,16,17,18","room":"학군단 102","cap":"10","cat":"학군단","id":"ZZ984-01","count":7},{"code":"ZZ984","name":"조직리더십사례연구","sec":"02","cr":3,"dept":"단대없음\n학군단","prof":"강사","time":"화19,20,21,22,23,24               목19,20,21,22,23,24","room":"학군단 202","cap":"10","cat":"학군단","id":"ZZ984-02","count":9},{"code":"ZZA002","name":"창의인성프로젝트2","sec":"-","cr":3,"dept":"학생지원과","prof":"이고은","time":"금 13~18교시","room":"미정","cap":"-","cat":"학생지원과","id":"ZZA002--","count":null},{"code":"6","name":"7","sec":"11","cr":8,"dept":"3","prof":"","time":"15","room":"17","cap":"16","cat":"취업지원실","id":"6-11","count":19},{"code":"ZZA003","name":"진로와 취업","sec":"01","cr":3,"dept":"학생취업처 취업지원실","prof":"장은경","time":"화, 13~18교시","room":"학생회관 취업강의실(204호)","cap":"40","cat":"취업지원실","id":"ZZA003-01","count":26},{"code":"ZZA004","name":"취업과 경력관리","sec":"01","cr":3,"dept":"학생취업처 취업지원실","prof":"장은경","time":"수, 13~18교시","room":"학생회관 취업강의실(205호)","cap":"40","cat":"취업지원실","id":"ZZA004-01","count":33},{"code":"ZZA006","name":"직업지도와직무교육2","sec":"01","cr":2,"dept":"학생취업처 취업지원실","prof":"김기범","time":"","room":"","cap":"20","cat":"취업지원실","id":"ZZA006-01","count":20}];
 </script><script>const icons={
@@ -83,16 +409,33 @@ function humanTime(c){const times=sessions(c);return times.length?times.map(s=>s
 const courseSlots=new Map(courses.map(c=>[c.id,new Set(sessions(c).flatMap(s=>s.slots.map(n=>s.day+n)))]));
 const id=(code,sec)=>code+'-'+sec;
 const music=id('ZAB002','02'), choir=id('ZAB001','01'), film=id('ZBE014','01');
-const stableIds=['ZBA004-00','ZBA028-00','ZBC136-03','ZBB026-03'];
-function group(opts){return {opts:[...opts],closed:[],done:null}}
+function group(opts){
+  return {opts:[...opts],closed:[],done:null,batchRank:null,source:null,cancelled:null};
+}
 const presetNames=['기본 시간표','대체 과목 우선형','오전 수업 분산형'];
 function presetGroups(n){
- const choices=n===1?[choir,music,film]:[music,choir,film];
- const singles=[...stableIds];if(n===2)singles[2]='ZBC136-02';
- return [group(choices),...singles.map(x=>group([x]))];
+  const choices = n === 1 ? [choir,music,film] : [music,choir,film];
+  return [
+    group(choices),
+    group(['ZBA004-00','ZBC132-01','ZBA016-00']),
+    group(['ZBA028-00','ZBD005-00','ZBD009-00']),
+    group([n === 2 ? 'ZBC136-02' : 'ZBC136-03','ZAB004-11','ZAA006-01']),
+    group(['ZBB026-03','ZBB013-03','ZBB016-02'])
+  ];
 }
 let state,editor=null;
-function reset(){state={tab:'prep',groups:presetGroups(0),preset:0,force:true,chain:false,msg:'',error:false,q:'',cat:'',field:'통합 검색',day:'',credit:'',weekMain:false,page:0};editor=null}
+let fixedSequence = false;
+const universityMark = $('#university-mark');
+universityMark.addEventListener('click', event => {
+  if(!event.shiftKey) return;
+  fixedSequence = !fixedSequence;
+  universityMark.setAttribute('aria-pressed', String(fixedSequence));
+});
+function fixedRank(g){
+  const target = state.groups.find(plan => plan.opts.length >= 3);
+  return g === target ? 3 : 1;
+}
+function reset(){state={tab:'prep',mainPhase:false,groups:presetGroups(0),preset:0,miniOpen:false,sort:'default',wait:new Map(),history:[],available:new Set(),started:null,finished:null,force:true,chain:false,msg:'',error:false,q:'',cat:'',field:'통합 검색',day:'',credit:'',weekMain:false,page:0};editor=null}
 function actual(g){return g.done?[g.done]:g.opts}
 function validate(gs){
  let max=0;const known=[];
@@ -120,67 +463,620 @@ function selectPreset(n){
  if(err)notice(err,true);else{state.groups=next;state.preset=n;notice(presetNames[n]+'를 적용했습니다.'+(locked.length?' 확정한 '+locked.length+'과목은 유지했습니다.':''))}
 }
 function apply(g){
- if(!g||g.done)return;
- const pos=g.closed.length,k=g.opts[pos];if(!k)return;
- const c=C(k);
- if((state.force&&k===music&&pos===0)||(state.chain&&pos===1)){
-  g.closed.push(k);notice(c.name+' 정원 마감. '+(g.opts[pos+1]?(pos+2)+'순위 '+C(g.opts[pos+1]).name+' 신청이 가능합니다.':'연결된 다음 순위 과목이 없습니다.'),true);return;
- }
- const others=confirmed().filter(x=>x!==g).map(x=>group([x.done]));
- const err=validate([...others,group([k])]);if(err){notice(err,true);return}
- g.done=k;notice(c.name+' 신청을 완료했습니다. 현재 '+confirmed().length+'과목, '+sum(confirmed().map(x=>x.done))+'학점이 확정되었습니다.');
+  if(!g || g.done) return;
+  const pos = g.closed.length;
+  const key = g.opts[pos];
+  if(!key) return;
+  startTiming();
+  const course = C(key);
+  const plannedRank = fixedSequence ? fixedRank(g) : g.batchRank;
+  const full = state.wait.has(key) || (plannedRank === null
+    ? (state.force && key === music && pos === 0) || (state.chain && pos === 1)
+    : pos + 1 < plannedRank);
+
+  if(full){
+      g.closed.push(key);
+    const next = g.opts[pos+1];
+    const tip = next
+      ? (pos+2)+'순위 신청 가능 · '+C(next).name
+      : '연결된 대체 과목이 없습니다. 순위 설정에서 추가하세요.';
+    notice(course.name+' · '+(pos+1)+'순위 정원 마감. '+tip,true);
+    return;
+  }
+
+  const others = confirmed().map(x => group([x.done]));
+  const error = validate([...others,group([key])]);
+  if(error){
+    notice(error,true);
+    return error;
+  }
+  enroll(g,key,"direct");
+  const credits = sum(confirmed().map(x => x.done));
+  notice((pos+1)+'순위 신청 완료 · '+course.name+' / 총 '+confirmed().length+'과목, '+credits+'학점 확정');
+}
+
+function batchCandidates(){
+  return state.groups.filter(g => !g.done && g.closed.length === 0);
+}
+function batchButton(){
+  const count = batchCandidates().length;
+  const label = '1순위 일괄 신청 <span class="batch-count">'+count+'과목</span>';
+  return btn('batch',label,'batch',count ? '' : 'disabled');
+}
+function assignBatchRanks(pending){
+  if(fixedSequence){
+    for(const g of pending) g.batchRank = fixedRank(g);
+    return;
+  }
+  // Pick distinct first choices. Keep the result fixed while the user tries backups.
+  const count = 1 + Math.floor(Math.random()*Math.min(3,pending.length));
+  const pool = [...pending];
+  for(const g of pending) g.batchRank = 1;
+  const full = [];
+  for(let i=0; i<count; i++){
+    const index = Math.floor(Math.random()*pool.length);
+    const [g] = pool.splice(index,1);
+    g.batchRank = 2;
+    full.push(g);
+  }
+  // Preserve at least one second-choice success when multiple backups are available.
+  const alternatives = full.filter(g => g.opts.length >= 2);
+  const triples = alternatives.filter(g => g.opts.length >= 3);
+  if(triples.length && (alternatives.length > 1 || Math.random() < 0.5)){
+    triples[0].batchRank = 3;
+    if(triples.length === 3 && Math.random() < 0.5) triples[1].batchRank = 3;
+  }
+
 }
 function batch(){
- const pending=state.groups.filter(g=>g.opts.length===1&&!g.done&&!g.closed.length&&!(state.force&&g.opts[0]===music));
- if(!pending.length){notice('일괄 신청할 안정 과목이 없습니다.');return}
- pending.forEach(apply);const n=pending.filter(g=>g.done).length;notice('안정 과목 '+n+'개를 신청했습니다. 확정 학점은 '+sum(confirmed().map(g=>g.done))+'학점입니다.',n!==pending.length);
+  const pending = batchCandidates();
+  if(!pending.length) return;
+  assignBatchRanks(pending);
+  const errors = [];
+  for(const g of pending){
+    const error = apply(g);
+    if(error) errors.push(error);
+  }
+  const completed = pending.filter(g => g.done).length;
+  const full = pending.filter(g => g.closed.length > 0);
+  const names = full.map(g => C(g.opts[0]).name).join(', ');
+  let summary = '일괄 신청 '+pending.length+'과목 중 '+completed+'과목 신청 완료';
+  if(full.length) summary += ' · 정원 마감 '+full.length+'과목 ('+names+')';
+  notice([summary,...errors].join(' / '),full.length > 0 || errors.length > 0);
 }
+function mainGuide(){
+  const missed = state.groups.filter(g => g.closed.length > 0);
+  if(!missed.length){
+    return '1순위 일괄 신청 후 마감된 과목은 대기 신청을 하거나 다음 순위 과목을 선택할 수 있습니다.';
+  }
+  const pending = missed.filter(g => !g.done && g.closed.length < g.opts.length).length;
+  const resolved = missed.filter(g => g.done).length;
+  const exhausted = missed.length - pending - resolved;
+  const parts = [
+    '<span class="pending">1순위 정원 마감 '+missed.length+'과목</span>',
+    '<span class="confirmed">대체 신청 완료 '+resolved+'과목</span>'
+  ];
+  if(pending) parts.push('<span>다음 순위 신청 대기 '+pending+'과목</span>');
+  if(exhausted) parts.push('<span class="pending">대체 과목 추가 필요 '+exhausted+'과목</span>');
+  if(pending || exhausted) parts.push(btn('view-suggestions','대체 과목 추천 보기','small backup'));
+  return parts.join('');
+}
+function cancelButton(g){
+  return btn('withdraw','신청 취소','withdraw',
+    'data-id="'+esc(g.done)+'" aria-label="'+esc(C(g.done).name)+' 신청 취소"');
+}
+const cancelDialog = $('#cancel-dialog');
+const removeCart = $('#remove-cart');
+const keepCourse = $('#keep-course');
+const confirmWithdraw = $('#confirm-withdraw');
+let pendingWithdrawal = null;
+
+function describeWithdrawal(){
+  if(!pendingWithdrawal) return;
+  const {plan} = pendingWithdrawal;
+  const waits = plan.opts.filter(id => state.wait.has(id));
+  let description = removeCart.checked
+    ? '확정 시간표와 예비 장바구니에서 모두 삭제합니다.'
+    : '확정 시간표에서 제외하고 예비 장바구니는 유지합니다.';
+  if(waits.length){
+    description += ' 이 묶음에 연결된 대기 신청 '+waits.length+'건도 함께 해제됩니다.';
+  }
+  $('#cancel-info').textContent = description;
+}
+function askCancel(key){
+  const plan = state.groups.find(g => g.done === key);
+  if(!plan || pendingWithdrawal) return;
+  pendingWithdrawal = {key,plan,origin:document.activeElement};
+  const course = C(key);
+  removeCart.checked = false;
+  $('#cancel-course').textContent = course.name+' · '+course.sec+'분반 · '+course.cr+'학점';
+  $('#remove-label').textContent = plan.opts.length > 1
+    ? '예비 장바구니에서도 이 순위 묶음 전체 삭제 ('+plan.opts.length+'과목)'
+    : '예비 장바구니에서도 삭제';
+  describeWithdrawal();
+  cancelDialog.hidden = false;
+  $('main').inert = true;
+  $('header').inert = true;
+  keepCourse.focus();
+}
+function closeWithdrawal(){
+  const origin = pendingWithdrawal?.origin;
+  pendingWithdrawal = null;
+  cancelDialog.hidden = true;
+  $('main').inert = false;
+  $('header').inert = false;
+  if(origin?.isConnected) origin.focus({preventScroll:true});
+}
+function withdrawCourse(){
+  if(!pendingWithdrawal) return;
+  const {key,plan} = pendingWithdrawal;
+  const removeGroup = removeCart.checked;
+  closeWithdrawal();
+  if(!state.groups.includes(plan) || plan.done !== key) return;
+
+  // A withdrawal always releases the seat. Conflict checks run on enrollment.
+  for(const option of plan.opts) state.wait.delete(option);
+  if(removeGroup){
+    state.groups = state.groups.filter(g => g !== plan);
+  }else{
+    plan.cancelled = key;
+    plan.done = null;
+    plan.source = null;
+  }
+  state.available.add(key);
+  state.weekMain = true;
+  const credits = sum(confirmed().map(g => g.done));
+  const extra = removeGroup ? ' 예비 장바구니에서도 삭제했습니다.' : '';
+  notice(courseLabel(key)+' 신청 취소 완료.'+extra+' 현재 확정 '+credits+'학점입니다.');
+  render();
+  $('#banner').scrollIntoView({block:'nearest'});
+}
+removeCart.addEventListener('change',describeWithdrawal);
+keepCourse.addEventListener('click',closeWithdrawal);
+confirmWithdraw.addEventListener('click',withdrawCourse);
+cancelDialog.addEventListener('keydown',event=>{
+  if(event.key === 'Escape'){
+    event.preventDefault();
+    closeWithdrawal();
+  }
+  if(event.key !== 'Tab') return;
+  if(event.shiftKey && event.target === removeCart){
+    event.preventDefault();
+    confirmWithdraw.focus();
+  }else if(!event.shiftKey && event.target === confirmWithdraw){
+    event.preventDefault();
+    removeCart.focus();
+  }
+});
 function heading(ic,title,extra='',control=''){
  return '<div class="panelhead"><div class="headtitle"><h2>'+title+'</h2>'+extra+'</div><div class="headcontrol">'+control+'</div></div>';
 }
 const badge=(s,cl='pill')=>'<span class="'+cl+'">'+s+'</span>';
 const btn=(act,label,cls='',attrs='')=>'<button type="button" class="'+cls+'" data-action="'+act+'" '+attrs+'>'+label+'</button>';
 const headers=list=>'<thead><tr>'+list.map(label=>'<th scope="col">'+label+'</th>').join('')+'</tr></thead>';
-function cartRows(main){
- return state.groups.map((g,i)=>{
-  const visible=main?g.opts.slice(0,g.closed.length+1):g.opts;
-  return visible.map((key,r)=>{
-   const c=C(key),backup=r>0,closed=g.closed.includes(key),done=g.done===key;
-   const scope=g.opts.length>1||key===music?(r+1)+'순위':'안정 과목';
-   const attrs='data-g="'+i+'"';
-   const edit=!backup&&!g.done?btn('edit','순위 설정','small blue',attrs+' aria-label="'+esc(c.name)+' 순위 설정 및 삭제"'):'';
-   let action=edit;
-   if(main)action=closed?badge('정원 마감','closed'):done?badge('신청 완료','done'):btn('apply',backup?(r+1)+'순위 신청':'즉시 신청',backup?'backup':'blue',attrs);
-   const rowClass=backup?'alternative':'';
-   return '<tr class="'+rowClass+'"><td>'+ (action||'—')+'</td><td>'+(backup?'':i+1)+'</td><td class="priority">'+(backup?'<span class="branch">└</span>':'')+scope+'</td><td>'+esc(c.cat)+'</td><td class="code">'+esc(c.code)+'</td><td>'+esc(c.sec)+'</td><td class="name">'+esc(c.name)+'</td><td>'+c.cr+'</td><td>'+esc(c.prof||'미지정')+'</td><td class="time">'+esc(humanTime(c))+'</td><td>'+esc(c.cap||'—')+'</td></tr>';
+// The course file has no live registration feed. Sample scores and seats stay stable per section.
+function sampleValue(id){
+  let value = 17;
+  for(const char of id) value = (value * 31 + char.charCodeAt(0)) >>> 0;
+  return value;
+}
+function capacity(c){
+  if(!c.cap || c.cap === '-') return null;
+  const parts = String(c.cap).match(/\d+/g);
+  return parts ? parts.reduce((total,value) => total + Number(value),0) : null;
+}
+function competition(c){
+  return capacity(c) && c.count != null ? c.count/capacity(c) : null;
+}
+function score(c){
+  if(c.prof === '강형구') return 5;
+  return (32 + sampleValue(c.id)%18)/10;
+}
+function seats(c){
+  if(state.wait.has(c.id) || state.groups.some(g => g.closed.includes(c.id))) return 0;
+  const cap = capacity(c);
+  if(cap === null || !cap) return cap;
+  if(state.available.has(c.id)) return 1;
+  const owner = groupFor(c.id);
+  if(owner) return Math.min(cap,1+sampleValue(c.id)%5) - Number(owner.done===c.id);
+  const demand = competition(c);
+  if(demand !== null && demand >= 1 && sampleValue(c.id)%3 !== 0) return 0;
+  return Math.min(cap, 1 + sampleValue(c.id)%Math.max(1,Math.ceil(cap*0.28)));
+}
+const sortOptions = [
+  ['default','기본 순서'],
+  ['ratioHigh','경쟁률 높은 순',competition,-1],
+  ['ratioLow','경쟁률 낮은 순',competition,1],
+  ['ratingHigh','강의평가 높은 순',score,-1],
+  ['ratingLow','강의평가 낮은 순',score,1],
+  ['capacityHigh','정원 많은 순',capacity,-1],
+  ['capacityLow','정원 적은 순',capacity,1],
+  ['openHigh','여석 많은 순',seats,-1],
+  ['creditHigh','학점 높은 순',c => c.cr,-1],
+  ['name','과목명 가나다순']
+];
+function ordered(list){
+  if(state.sort === 'name') return list.sort((a,b) => a.name.localeCompare(b.name,'ko'));
+  const option = sortOptions.find(o => o[0] === state.sort);
+  if(!option || !option[2]) return list;
+  const [, ,getValue,direction] = option;
+  const values = new Map(list.map(c => [c.id,getValue(c)]));
+  return list.sort((a,b) => {
+    const x = values.get(a.id), y = values.get(b.id);
+    if(x == null || y == null) return Number(x == null)-Number(y == null);
+    return direction*(x-y);
+  });
+}
+function sortMenu(){
+  const options = sortOptions.filter(([key])=>state.mainPhase || key!=='openHigh').map(([key,label]) =>
+    '<option value="'+key+'" '+(state.sort === key ? 'selected' : '')+'>'+label+'</option>').join('');
+  return '<label>정렬 <select id="course-sort">'+options+'</select></label>';
+}
+function overlaps(a,b){
+  return [...courseSlots.get(a)].some(slot => courseSlots.get(b).has(slot));
+}
+function sameSubject(a,b){
+  return C(a).code === C(b).code || C(a).name === C(b).name;
+}
+function groupFor(key){
+  return state.groups.find(g => g.done === key || g.opts.includes(key));
+}
+function enroll(g,key,source){
+  g.done = key;
+  g.cancelled = null;
+  g.source = source;
+  state.wait.delete(key);
+  const rank = g.opts.indexOf(key);
+  // Once a higher choice is secured, lower choices cannot replace it.
+  if(rank >= 0){
+    for(const lower of g.opts.slice(rank+1)) state.wait.delete(lower);
+  }
+  state.weekMain = true;
+  state.available.delete(key);
+}
+function startTiming(){
+  if(state.started === null) state.started=performance.now();
+}
+function updateCompletion(){
+  if(!state.groups.length || confirmed().length !== state.groups.length){
+    state.finished = null;
+  }else if(state.finished === null){
+    startTiming();
+    state.finished = performance.now();
+  }
+}
+function courseLabel(key){
+  const c = C(key);
+  return c.name+' ('+c.sec+'분반)';
+}
+function registrationType(g){
+  if(g.source === 'recommend') return '추천 과목';
+  const rank = g.opts.indexOf(g.done)+1;
+  return (g.source === 'wait' ? '대기 전환 · ' : '')+rank+'순위';
+}
+const queuePeriod = 12000;
+function waitingButton(key){
+  const queued = state.wait.get(key);
+  const attrs = 'data-id="'+esc(key)+'"';
+  if(queued) return btn('leave',queued.blocked ? '대기 해제' : '대기 '+queued.position+'번 취소','small withdraw',attrs);
+  return btn('wait','대기 신청','small queue-btn',attrs+' title="순번이 되면 시간이 겹치는 수업을 자동으로 교체합니다"');
+}
+function changesFor(key){
+  return confirmed().filter(g => g.done !== key &&
+    (g.opts.includes(key) || overlaps(g.done,key) || sameSubject(g.done,key)));
+}
+function replacementText(key){
+  const names = changesFor(key).map(g => C(g.done).name);
+  return names.length ? names.join(', ')+' 자동 취소 예정' : '현재 교체할 강의 없음';
+}
+function joinWait(key){
+  if(!state.mainPhase) return;
+  if(!C(key) || state.wait.has(key) || confirmed().some(g => g.done === key)) return;
+  const owner = groupFor(key);
+  if(owner && owner.done && owner.opts.indexOf(owner.done) >= 0 &&
+      owner.opts.indexOf(owner.done) < owner.opts.indexOf(key)){
+    notice('이미 더 높은 순위의 과목을 신청했습니다.',true);
+    return;
+  }
+  startTiming();
+  const position = fixedSequence ? 1 : 1 + Math.floor(Math.random()*3);
+  state.wait.set(key,{position, due:performance.now()+queuePeriod, blocked:''});
+  notice(C(key).name+' 대기 '+position+'번 · '+replacementText(key)+' · 여석이 나면 자동 등록됩니다.');
+}
+function allocateSeat(key,now){
+  const entry = state.wait.get(key);
+  if(!entry) return;
+  if(entry.position > 1){
+    entry.position--;
+    entry.due = now + queuePeriod;
+    if(state.mainPhase) notice(C(key).name+' 대기 순번이 '+entry.position+'번으로 바뀌었습니다.');
+    return;
+  }
+  const owner = groupFor(key);
+  const displaced = changesFor(key);
+  const remaining = confirmed().filter(g => !displaced.includes(g) && g.done !== key);
+  // Validate before committing the swap, keeping all current courses on failure.
+  const error = validate([...remaining.map(g => group([g.done])),group([key])]);
+  if(error){
+    entry.blocked = error;
+    entry.due = Infinity;
+    notice(C(key).name+' 자동 등록 보류 · '+error,true);
+    return;
+  }
+  const previous = displaced.map(g => g.done);
+  const target = owner || group([key]);
+  // A cross-group swap retires the replaced plan, keeping its details in history.
+  state.groups = state.groups.filter(g => g === target || !displaced.includes(g));
+  if(!owner) state.groups.push(target);
+  const rank = target.opts.indexOf(key);
+  target.closed = target.opts.slice(0,rank);
+  target.batchRank = rank+1;
+  enroll(target,key,'wait');
+  state.history.unshift({key,previous});
+  for(const id of previous) state.available.add(id);
+  const message = previous.length ? previous.map(id=>C(id).name).join(', ')+' 취소 후 ' : '';
+  notice(message+C(key).name+' 자동 등록 완료');
+}
+function advanceQueue(){
+  updateClocks();
+  if(!state.wait.size || pendingWithdrawal || document.querySelector('dialog[open]')) return;
+  const now = performance.now();
+  let changed = false;
+  for(const [key,entry] of state.wait){
+    if(entry.blocked){
+      const displaced = changesFor(key);
+      const remaining = confirmed().filter(g=>!displaced.includes(g));
+      if(validate([...remaining.map(g=>group([g.done])),group([key])])) continue;
+      entry.blocked='';
+      entry.due=now;
+    }
+    while(state.wait.has(key) && entry.due <= now){
+      allocateSeat(key,entry.due);
+      changed = true;
+    }
+  }
+  if(changed) render(true);
+}
+function updateClocks(){
+  document.querySelectorAll('[data-due]').forEach(node => {
+    const seconds = Math.max(0,Math.ceil((Number(node.dataset.due)-performance.now())/1000));
+    node.textContent=seconds+'초';
+  });
+  document.querySelectorAll('[data-elapsed]').forEach(node => node.textContent=elapsed());
+}
+function waitPanel(){
+  const rows = [...state.wait].map(([key,entry])=>{
+    const c=C(key);
+    const status = entry.blocked ? '<span class="closed">등록 보류 · '+esc(entry.blocked)+'</span>'
+      : '다음 여석까지 <b data-due="'+entry.due+'"></b>';
+    return '<div class="queue-item"><div><strong>'+esc(courseLabel(key))+'</strong><small>'+
+      esc(humanTime(c))+' · '+c.cr+'학점</small></div><div><strong class="queue-rank">대기 '+entry.position+'번</strong>'+
+      '<small>'+status+'</small></div><div class="change-note">'+esc(replacementText(key))+'</div><div class="actions">'+
+      btn('release',entry.blocked?'등록 재시도':'여석 발생','small blue','data-id="'+esc(key)+'"')+
+      btn('leave','대기 취소','small withdraw','data-id="'+esc(key)+'"')+'</div></div>';
   }).join('');
- }).join('');
+  const history=state.history.map(h => '<li>'+esc(h.previous.length ? h.previous.map(courseLabel).join(', ')+' 취소 → ' : '')+
+    '<strong>'+esc(courseLabel(h.key))+'</strong> 자동 등록</li>').join('');
+  return '<section class="wait-panel">'+heading('','수강 대기 현황',badge(state.wait.size+'과목'))+
+    '<div class="queue-note">12초마다 여석이 한 자리씩 생깁니다. 내 순번에는 시간이 겹치거나 같은 순위 묶음에 있는 기존 강의를 자동 취소하고 등록합니다.</div>'+
+    (rows || '<p class="empty">마감된 강의의 ‘대기 신청’을 누르면 이곳에서 순번을 확인할 수 있습니다.</p>')+
+    (history?'<h3>자동 등록 내역</h3><ul class="history">'+history+'</ul>':'')+'</section>';
+}
+function recommend(g){
+  const first = C(g.opts[0]);
+  const others = state.groups.filter(x=>x!==g);
+  const occupied = others.flatMap(actual);
+  const usedCredits = others.reduce((total,x)=>total+Math.max(...actual(x).map(k=>C(k).cr)),0);
+  const reserved = new Set(state.groups.flatMap(x=>x.opts.concat(x.done || [])));
+  const plannedDays = new Set(others.flatMap(x=>sessions(C(x.done || x.opts[0])).map(s=>s.day)));
+  for(const session of sessions(first)) plannedDays.add(session.day);
+  const candidates = [];
+  for(const c of courses){
+    if(c.cat !== first.cat || reserved.has(c.id) || state.wait.has(c.id) || c.cr+usedCredits>18) continue;
+    if(!courseSlots.get(c.id).size || !(seats(c)>0)) continue;
+    if(occupied.some(k=>sameSubject(k,c.id) || overlaps(k,c.id))) continue;
+    const slots=courseSlots.get(c.id);
+    const original=courseSlots.get(first.id);
+    const sameTime=slots.size===original.size && [...slots].every(t=>original.has(t));
+    const keepsDays=sessions(c).every(s=>plannedDays.has(s.day));
+    const sameCredits=c.cr===first.cr;
+    const weight=(sameTime?8:0)+(sameCredits?4:0)+(keepsDays?2:0)+score(c)/5;
+    const reason=[sameTime?'같은 시간대':keepsDays?'공강 요일 유지':'시간 중복 없음',sameCredits?'동일 학점':c.cr+'학점'];
+    candidates.push({c,weight,reason:reason.join(' · ')});
+  }
+  const taken=new Set();
+  return candidates.sort((a,b)=>b.weight-a.weight || seats(b.c)-seats(a.c)).filter(({c})=>{
+    if(taken.has(c.name)) return false;
+    taken.add(c.name);
+    return true;
+  }).slice(0,3);
+}
+function suggestions(){
+  const pending = state.groups.filter(g=>g.closed.length && !g.done);
+  if(!pending.length) return '';
+  const groups=pending.map(g=>{
+    const items=recommend(g).map(({c,reason})=>'<div class="suggestion"><div><strong>'+esc(c.name)+
+      '</strong> <span class="subtle">'+esc(c.sec)+'분반 · '+c.cr+'학점</span><small>'+esc(humanTime(c))+
+      '</small></div><div>'+reason+'<small>여석 '+seats(c)+'명 · 평점 '+score(c).toFixed(1)+'</small></div>'+
+      btn('recommend','추천 과목 신청','backup small','data-g="'+state.groups.indexOf(g)+'" data-id="'+esc(c.id)+'"')+'</div>').join('');
+    return '<h3>'+esc(C(g.opts[0]).name)+' 대체 후보</h3>'+(items||'<p class="empty">같은 이수 구분에서 시간과 학점 조건을 만족하는 여석이 없습니다.</p>');
+  }).join('');
+  return '<section id="suggestions">'+heading('','대체 과목 자동 추천',badge('동일 이수 구분 · 시간 중복 및 18학점 초과 제외'))+groups+'</section>';
+}
+function takeSuggestion(index,key){
+  const g=state.groups[index];
+  if(!g || g.done || !recommend(g).some(({c})=>c.id===key)){
+    notice('신청 가능 과목이 바뀌었습니다. 추천 목록을 다시 확인하세요.',true);
+    return;
+  }
+  const error=validate([...confirmed().map(x=>group([x.done])),group([key])]);
+  if(error){ notice(error,true); return }
+  startTiming();
+  enroll(g,key,'recommend');
+  notice(C(g.opts[0]).name+' 대신 '+C(key).name+' 신청 완료');
+}
+function elapsed(){
+  if(state.started === null) return '0.0초';
+  const seconds=((state.finished ?? performance.now())-state.started)/1000;
+  const tenths = Math.round(seconds*10);
+  return (tenths>=600 ? Math.floor(tenths/600)+'분 ' : '')+((tenths%600)/10).toFixed(1)+'초';
+}
+function report(){
+  const total=state.groups.length;
+  const completed=confirmed();
+  const progress=total?Math.round(100*completed.length/total):0;
+  const counts = [0,1,2].map(rank=>completed.filter(g=>g.opts.indexOf(g.done)===rank).length);
+  const recommended = completed.filter(g=>g.source==='recommend').length;
+  const metrics = [
+    ['신청 완료율',progress+'%'],['신청 완료',completed.length+' / '+total+'과목'],
+    ['확정 학점',sum(completed.map(g=>g.done))+' / 18학점'],
+    ['신청 소요 시간','<span data-elapsed>'+elapsed()+'</span>']
+  ];
+  const rows=state.groups.map(g=>{
+    const current=g.done?C(g.done):null;
+    const status=current?registrationType(g):g.cancelled?'취소 완료':g.closed.length?'정원 마감':'미신청';
+    return '<tr><td class="name">'+esc(C(g.opts[0]).name)+'</td><td class="name">'+
+      (current?esc(courseLabel(g.done)):'—')+'</td><td>'+status+'</td><td>'+(current?current.cr:'—')+
+      '</td><td>'+(current?esc(humanTime(current)):'—')+'</td></tr>';
+  }).join('');
+  return '<section class="report">'+heading('','수강신청 결과 리포트',badge('2026학년도 2학기'),btn('print','인쇄 / PDF 저장','blue small'))+
+    '<dl class="metrics">'+metrics.map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>').join('')+'</dl>'+
+    '<p class="report-note">첫 신청부터 현재 목록의 모든 과목을 확정할 때까지 측정합니다. 대기 중인 과목은 확정 학점에서 제외합니다.</p>'+
+    '<div class="report-summary">'+counts.map((n,i)=>'<span>'+(i+1)+'순위 <b>'+n+'과목</b></span>').join('')+
+    '<span>추천 과목 <b>'+recommended+'과목</b></span><span>대기 중 <b>'+state.wait.size+'과목</b></span><span>자동 등록 누계 <b>'+state.history.length+'건</b></span></div>'+
+    '<div class="tblwrap"><table>'+headers(['희망 과목','최종 신청 과목','신청 구분','학점','강의 시간'])+'<tbody>'+rows+'</tbody></table></div>'+
+    (state.mainPhase && (state.wait.size || state.history.length) ? waitPanel() : '')+timetable(true)+'</section>';
+}
+function miniSchedule(main){
+  const title=main?'확정 시간표':'예비 시간표';
+  const credits = main ? sum(confirmed().map(g=>g.done)) : sum(state.groups.map(g=>g.done || g.opts[0]));
+  const toggle = btn('toggle-mini',title+' · '+credits+'학점 '+(state.miniOpen?'접기':'보기'),'mini-toggle',
+    'aria-controls="mini-view" aria-expanded="'+Boolean(state.miniOpen)+'"');
+  return '<aside class="mini-schedule" aria-label="'+title+'">'+toggle+
+    '<div id="mini-view" class="'+(state.miniOpen?'expanded':'')+'">'+
+    heading('',title,'',btn('expand-week','크게 보기','small'))+timetable(main,true)+'</div></aside>';
+}
+
+function mainPlan(g,index){
+  const active = g.done || g.opts[g.closed.length];
+  const choices = g.closed.length ? [...g.opts] : [g.opts[0]];
+  if(g.done && !g.opts.includes(g.done)) choices.push(g.done);
+  const attrs='data-g="'+index+'"';
+  const rows = choices.map((key,i)=>{
+    const closed=g.closed.includes(key);
+    const done=key===g.done;
+    if(g.done && !closed && !done) return '';
+    const course=C(key);
+    const rank=g.opts.indexOf(key)+1;
+    const priority=rank ? rank+'순위' : '추천';
+    let style='later-row', status='앞 순위 결과 대기', action='';
+    if(closed){
+      style='full-row';
+      status='정원 마감';
+      action=waitingButton(key);
+      if(!active && i===g.opts.length-1) action+=btn('edit','순위 설정','small',attrs);
+    }else if(done){
+      style='success-row';
+      status=g.source==='wait'?'대기 전환 완료':'신청 완료';
+      action=cancelButton(g);
+    }else if(key===active){
+      style='next-plan';
+      const retry=g.cancelled===key;
+      status=retry?'취소 완료':'신청 가능';
+      action=btn('apply',retry?'재신청':i?priority+' 신청':'즉시 신청','blue',attrs);
+    }
+    return '<div class="'+style+'"><div class="choice-line">'+
+      '<div class="choice-rank">'+priority+'</div>'+
+      '<div class="plan-subject"><strong>'+esc(course.name)+'</strong><small>'+esc(course.id)+' · '+
+      esc(course.cat)+' · '+esc(course.prof||'미지정')+'</small></div>'+
+      '<div class="plan-meeting">'+esc(humanTime(course))+'<small>'+course.cr+'학점 · 정원 '+esc(course.cap||'—')+'</small></div>'+
+      '<div class="choice-status">'+status+'</div><div class="choice-action">'+action+'</div></div></div>';
+  });
+  return '<article class="choice-group" aria-label="'+esc(C(g.opts[0]).name)+' 신청 순위">'+rows.join('')+'</article>';
+}
+function prepPlan(g,index){
+  const key = g.done || g.opts[0];
+  const course = C(key);
+  const attrs = 'data-g="'+index+'"';
+  const other = g.opts.filter(id=>id!==key);
+  const expanded = g.showBackups;
+  const extra = (g.done?'다른 순위 ':'대체 과목 ')+other.length+'개';
+  const toggle = other.length ? btn('expand-plan',extra,'plan-toggle',attrs+
+    ' aria-expanded="'+!!expanded+'" aria-controls="options-'+index+'"') : '';
+  const edit = btn('edit','순위 설정','edit-plan',attrs+' aria-label="'+esc(course.name)+' 순위 설정"');
+  let action=edit;
+  let label='1순위';
+  let style='';
+  if(g.done){
+    action=cancelButton(g);
+    label='확정됨';
+    style='confirmed-plan';
+  }
+  const origin = key!==g.opts[0] ? '<span class="origin">희망 과목 · '+esc(C(g.opts[0]).name)+'</span>' : '';
+  const options = other.map(id=>{
+    const item=C(id);
+    const position=g.opts.indexOf(id)+1;
+    return '<div class="backup-row"><b>'+position+'순위</b><div><strong>'+
+      esc(item.name)+'</strong> <small>'+esc(item.id)+' · '+esc(item.prof||'미지정')+
+      ' · '+item.cr+'학점 · 정원 '+esc(item.cap||'—')+'</small></div><span>'+esc(humanTime(item))+'</span>'+
+      '</div>';
+  }).join('');
+  return '<article class="course-plan '+style+'"><div class="plan-line">'+
+    '<div class="plan-state">'+label+'</div>'+
+    '<div class="plan-subject"><strong>'+esc(course.name)+'</strong><small>'+esc(course.id)+' · '+
+    esc(course.cat)+' · '+esc(course.prof||'미지정')+'</small>'+origin+'</div>'+
+    '<div class="plan-meeting">'+esc(humanTime(course))+'<small>'+course.cr+'학점 · 정원 '+esc(course.cap||'—')+'</small></div>'+
+    '<div class="plan-more">'+toggle+'</div><div class="plan-action">'+action+'</div></div>'+
+    (other.length?'<div class="other-options" id="options-'+index+'" '+(expanded?'':'hidden')+'>'+options+'</div>':'')+'</article>';
+}
+function cartRows(main){
+  const rows=state.groups.map((g,i)=>({g,i}));
+  if(main) rows.sort((a,b)=>Number(!!a.g.done)-Number(!!b.g.done));
+  return '<div class="plans">'+rows.map(({g,i})=>main?mainPlan(g,i):prepPlan(g,i)).join('')+'</div>';
 }
 function cart(main){
- const gs=state.groups,control=main?'<label><input type="checkbox" id="force" '+(state.force?'checked':'')+'> 인기 강좌 마감</label><label><input type="checkbox" id="chain" '+(state.chain?'checked':'')+'> 2순위 연쇄 마감</label>'+btn('batch','안정 과목 일괄 신청','blue'):'<label>시간표 프리셋 <select id="preset">'+presetNames.map((s,i)=>'<option value="'+i+'" '+(state.preset===i?'selected':'')+'>'+s+'</option>').join('')+'</select></label>';
+ const gs=state.groups,control=main?'<div class="manual-options"><span>개별 신청 조건</span><label><input type="checkbox" id="force" '+(state.force?'checked':'')+'> 인기 강좌 마감</label><label><input type="checkbox" id="chain" '+(state.chain?'checked':'')+'> 2순위 연쇄 마감</label></div>'+batchButton():'<label>시간표 프리셋 <select id="preset">'+presetNames.map((s,i)=>'<option value="'+i+'" '+(state.preset===i?'selected':'')+'>'+s+'</option>').join('')+'</select></label>';
  const credits=sum(gs.map(g=>g.done||g.opts[0]));
- const total=main?'신청 완료 <b>'+confirmed().length+'</b>과목 &nbsp;|&nbsp; 대체 과목 확정 <b>'+confirmed().filter(g=>g.opts.indexOf(g.done)>0).length+'</b>과목':'신청 예정 <b>'+credits+'</b>학점 &nbsp;|&nbsp; 연결된 대체 과목 <b>'+gs.reduce((n,g)=>n+g.opts.length-1,0)+'</b>과목';
- const help=main?'1순위 과목이 마감되면 바로 아래에 다음 순위 과목의 신청 버튼이 표시됩니다.':'대체 과목은 1순위 과목 아래에 표시되며, 본 수강신청에 자동으로 연동됩니다.';
- return '<section>'+heading('',main?'본 수강신청 목록':'예비 장바구니',badge('총 <b>'+gs.length+'</b>과목'),control)+'<p class="guide">'+help+'</p><div class="tblwrap"><table class="carttable">'+headers([main?'신청':'설정','번호','신청 순위','이수 구분','학수번호','분반','교과목명','학점','담당교원','강의시간','정원'])+'<tbody>'+cartRows(main)+'</tbody></table></div>'+(!gs.length?'<p class="empty">예비 장바구니가 비어 있습니다. 개설 강좌 목록에서 과목을 담으세요.</p>':'')+'<div class="totals">'+total+'</div></section>';
+ const total=main?'신청 완료 <b>'+confirmed().length+'</b>과목 &nbsp;|&nbsp; 대체 과목 확정 <b>'+confirmed().filter(g=>g.done!==g.opts[0]).length+'</b>과목':'신청 예정 <b>'+credits+'</b>학점 &nbsp;|&nbsp; 연결된 대체 과목 <b>'+gs.reduce((n,g)=>n+g.opts.length-1,0)+'</b>과목';
+ const help=main?mainGuide():'대체 과목을 펼쳐 확인하거나 순위 설정에서 변경할 수 있습니다.';
+ return '<section>'+heading('',main?'본 수강신청 목록':'예비 장바구니',badge('총 <b>'+gs.length+'</b>과목'),control)+'<p class="guide'+(main?' batch-status':'')+'">'+help+'</p>'+
+ (main && gs.some(g=>g.closed.length)?'<p class="auto-note">대기 신청 시 여석이 나면 시간이 겹치거나 같은 순위 묶음에 있는 기존 강의가 자동 교체됩니다.</p>':'')+
+ cartRows(main)+(!gs.length?'<p class="empty">예비 장바구니가 비어 있습니다. 개설 강좌 목록에서 과목을 담으세요.</p>':'')+'<div class="totals">'+total+'</div></section>';
 }
 const palette=[['#d7eee5','#409c76','#255c47'],['#eee6f7','#9976b5','#604579'],['#f9eadb','#c48a50','#815c36'],['#e1edf8','#688fb4','#3b5d7c'],['#f7e2e4','#bf7e88','#834852'],['#e8edf4','#8592a4','#49586a']];
-function timetable(main){
+function timetable(main,compact=false){
  const entries=state.groups.map((g,i)=>({c:C(main?g.done:g.done||g.opts[0]),i})).filter(x=>x.c);
  const meetings=entries.flatMap(({c,i})=>sessions(c).map(s=>({...s,c,i})));
  const numDays=Math.max(5,...meetings.map(s=>days.indexOf(s.day)+1)),slots=Math.max(18,...meetings.flatMap(s=>s.slots));
- const grid=(col,row,cl,txt,style='')=>'<div class="'+cl+'" style="grid-column:'+col+';grid-row:'+row+';'+style+'">'+txt+'</div>';
+ const grid=(col,row,cl,txt,style='')=>'<div class="'+cl+'" '+(cl==='block'?'title="'+txt+'" ':'')+'style="grid-column:'+col+';grid-row:'+row+';'+style+'">'+txt+'</div>';
  let html=grid(1,1,'day','');
  for(let d=0;d<numDays;d++)html+=grid(d+2,1,'day',days[d])+grid(d+2,'2 / span '+slots,'gridcolumn','');
  for(let n=1;n<=slots;n+=2)html+=grid(1,(n+1)+' / span '+Math.min(2,slots-n+1),'hour',clock(n).slice(0,2));
  for(const s of meetings){
   const pal=palette[s.i%palette.length],ns=[...new Set(s.slots)].sort((a,b)=>a-b),runs=[];
-  for(const n of ns){const run=runs.at(-1);if(run&&run.at(-1)+1===n)run.push(n);else runs.push([n])}
+  for(const n of ns){const run=runs[runs.length-1];if(run&&run[run.length-1]+1===n)run.push(n);else runs.push([n])}
   for(const run of runs)html+=grid(days.indexOf(s.day)+2,(run[0]+1)+' / span '+run.length,'block',esc(s.c.name),'--fill:'+pal[0]+';--stripe:'+pal[1]+';--ink:'+pal[2]);
  }
  const uns=entries.filter(e=>!sessions(e.c).length).map(e=>e.c.name);
- return '<section class="panel">'+heading('calendar','주간 시간표','','<span class="sectionnote">'+(main?'확정 과목 기준':'1순위 과목 기준')+'</span>')+'<div class="timetable"><div class="tgrid" style="--days:'+numDays+';--slots:'+slots+'">'+html+'</div><div class="legend">'+(main?'신청 완료':'신청 예정')+' '+entries.length+'과목 · '+sum(entries.map(e=>e.c.id))+'학점</div>'+(uns.length?'<div class="smallnote">시간 미지정 · '+esc(uns.join(', '))+'</div>':'')+'</div><div class="aside-note">'+icon('info')+'<span>'+(main?'신청을 완료하면 확정 과목이 시간표에 표시됩니다.':'예비 장바구니와 대체 순위는 본 수강신청에 자동 연동됩니다.')+'</span></div></section>';
+ const gridView='<div class="timetable"><div class="tgrid" style="--days:'+numDays+';--slots:'+slots+'">'+html+'</div><div class="legend">'+(main?'신청 완료':'신청 예정')+' '+entries.length+'과목 · '+sum(entries.map(e=>e.c.id))+'학점</div>'+(uns.length?'<div class="smallnote">시간 미지정 · '+esc(uns.join(', '))+'</div>':'')+'</div>';
+ if(compact) return gridView;
+ return '<section class="panel">'+heading('calendar','주간 시간표','','<span class="sectionnote">'+(main?'확정 과목 기준':'1순위 과목 기준')+'</span>')+gridView+'<div class="aside-note">'+icon('info')+'<span>'+(main?'신청을 완료하면 확정 과목이 시간표에 표시됩니다.':'예비 장바구니와 대체 순위는 본 수강신청에 자동 연동됩니다.')+'</span></div></section>';
 }
-function results(){const gs=confirmed();return '<section class="panel">'+heading('apply','신청 결과',badge(gs.length+'과목'))+(gs.length?'<div class="tblwrap"><table><thead><tr><th>교과목명</th><th>학수번호·분반</th><th>신청 구분</th><th>학점</th></tr></thead><tbody>'+gs.map(g=>{const c=C(g.done);return '<tr><td class="name">'+esc(c.name)+'</td><td>'+esc(c.id)+'</td><td>'+((g.opts.length>1?g.opts.indexOf(g.done)+1+'순위':'안정 과목'))+'</td><td>'+c.cr+'</td></tr>'}).join('')+'</tbody></table></div>':'<div class="empty">신청을 완료한 과목이 여기에 표시됩니다.</div>')+'</section>'}
+function results(){
+  const gs = confirmed();
+  const title = heading('apply','신청 결과',badge(gs.length+'과목'),btn('report','결과 리포트','summary-link blue'));
+  const rows = gs.map(g => {
+    const c = C(g.done);
+    const type = registrationType(g);
+    return '<tr class="result-success"><td class="name">'+esc(c.name)+'</td><td>'+cancelButton(g)+'</td><td>'+
+      esc(c.id)+'</td><td>'+type+'</td><td>'+c.cr+'</td></tr>';
+  });
+  const content = gs.length
+    ? '<div class="tblwrap"><table>'+headers(['교과목명','관리','학수번호·분반','신청 구분','학점'])+
+      '<tbody>'+rows.join('')+'</tbody></table></div>'
+    : '<div class="empty">신청을 완료한 과목이 여기에 표시됩니다.</div>';
+  return '<section class="panel">'+title+content+'</section>';
+}
 function matched(q,cat){const term=q.trim().toLowerCase().replace(/\s/g,'');return courses.filter(c=>(!cat||c.cat===cat)&&(!term||[c.name,c.code,c.id,c.dept,c.prof].some(f=>f.toLowerCase().replace(/\s/g,'').includes(term))))}
 function searchform(){
  const categories=[...new Set(courses.map(c=>c.cat))],categoryLabel=c=>c.replace('OCU교과목(교양선택)','OCU').replace('교직교과목','교직');
@@ -191,22 +1087,64 @@ function searchform(){
 function catalog(){
  const f={'교과목명':'name','학수번호':'id','개설 주관':'dept','담당교원':'prof'}[state.field];
  const term=state.q.replace(/\s/g,'').toLowerCase();
- const found=matched(state.q,state.cat).filter(c=>(!f||String(c[f]).replace(/\s/g,'').toLowerCase().includes(term))&&(!state.credit||c.cr===Number(state.credit))&&(!state.day||sessions(c).some(s=>s.day===state.day)));
+ const found=ordered(matched(state.q,state.cat).filter(c=>(!f||String(c[f]).replace(/\s/g,'').toLowerCase().includes(term))&&(!state.credit||c.cr===Number(state.credit))&&(!state.day||sessions(c).some(s=>s.day===state.day))));
  const pages=Math.max(1,Math.ceil(found.length/10));state.page=Math.min(state.page,pages-1);
  const rows=found.slice(state.page*10,state.page*10+10).map((c,i)=>{
-  const exists=state.groups.some(g=>g.opts.includes(c.id)),ratio=Number(c.cap)>0&&c.count!=null?(c.count/Number(c.cap)).toFixed(2):'—';
-  return '<tr><td>'+btn('add',exists?'담김':'담기','blue small','data-id="'+esc(c.id)+'" '+(exists?'disabled':''))+'</td><td>'+(state.page*10+i+1)+'</td><td>'+esc(c.cat)+'</td><td class="code">'+esc(c.code)+'</td><td>'+esc(c.sec)+'</td><td class="name">'+esc(c.name)+'</td><td>'+c.cr+'</td><td>'+esc(c.dept)+'</td><td>'+esc(c.prof||'미지정')+'</td><td>'+esc(c.time||'미지정')+'</td><td>'+esc(c.room||'미지정')+'</td><td>'+esc(c.cap||'—')+'</td><td>'+(c.count??'—')+'</td><td>'+ratio+'</td></tr>';
+  const exists = groupFor(c.id);
+  const open = state.mainPhase ? seats(c) : null;
+  const ratio = competition(c);
+  const disabled = exists || (state.mainPhase && state.wait.has(c.id)) || capacity(c)===0;
+  const attrs = 'data-id="'+esc(c.id)+'"';
+  let control = btn('add',exists ? (exists.done===c.id?'신청 완료':'담김') : state.mainPhase && capacity(c)===0?'모집 없음':'담기','blue small',attrs+(disabled?' disabled':''));
+  if(state.mainPhase && (state.wait.has(c.id) || (open===0 && capacity(c)>0 && (!exists || exists.closed.includes(c.id))))) control=waitingButton(c.id);
+  const values = [
+    control,state.page*10+i+1,esc(c.name),esc(c.id),esc(c.cat),c.cr,
+    ratio===null?'—':ratio.toFixed(2),score(c).toFixed(1)+' / 5',
+    esc(c.cap||'—'),open===null?'—':open===0?'마감':open,
+    c.count??'—',esc(humanTime(c)),esc(c.prof||'미지정'),esc(c.dept),esc(c.room||'미지정')
+  ];
+  const styles={2:'name',3:'code',7:'course-score'};
+  if(state.mainPhase) styles[9]=open===0?'closed':'capacity';
+  else values.splice(9,1);
+  return '<tr>'+values.map((v,n)=>'<td class="'+(styles[n]||'')+'">'+v+'</td>').join('')+'</tr>';
  }).join('');
- return '<section id="courses">'+heading('','대상과목 개설강좌',badge('총 <b>'+found.length+'</b>개 분반'))+'<div class="tblwrap"><table>'+headers(['장바구니','번호','이수 구분','학수번호','분반','교과목명','학점','개설 주관','담당교원','요일·교시','강의실','정원','예비 인원','경쟁률'])+'<tbody>'+rows+'</tbody></table></div>'+(!found.length?'<p class="empty">조회 조건에 맞는 개설 강좌가 없습니다.</p>':'')+'<div class="pager">'+btn('prev','이전','',state.page?'':'disabled')+'<span><b>'+(state.page+1)+'</b> / '+pages+'</span>'+btn('next','다음','',state.page+1===pages?'disabled':'')+'</div></section>';
+ const columns=['신청','번호','교과목명','학수번호·분반','이수 구분','학점','경쟁률','강의평가','정원','여석','예비 인원','강의시간','담당교원','개설 주관','강의실'];
+ if(!state.mainPhase) columns.splice(9,1);
+ const pager=btn('prev','이전','',state.page?'':'disabled')+'<span><b>'+(state.page+1)+'</b> / '+pages+'</span>'+btn('next','다음','',state.page+1===pages?'disabled':'');
+ return '<section id="courses">'+heading('','개설 강좌',badge('총 <b>'+found.length+'</b>개 분반'),sortMenu())+
+   (state.mainPhase?'<div class="auto-note">대기 신청은 시간 중복을 허용하며, 순번이 되면 겹치는 기존 과목을 자동으로 교체합니다.</div>':'')+
+   '<div class="tblwrap"><table>'+headers(columns)+'<tbody>'+rows+'</tbody></table></div>'+
+   (!found.length?'<p class="empty">조회 조건에 맞는 개설 강좌가 없습니다.</p>':'')+
+   '<div class="pager">'+pager+'</div></section>';
 }
-function render(){
- const t=state.tab,main=t==='main',gs=state.groups,locked=confirmed();
- const info=[['학년도·학기','2026학년도 2학기'],['학번','20260001'],['성명','XXX'],['신청 가능 학점','18학점'],['소속 학부','건축토목환경학부'],['학년','1학년'],['예비 신청 학점',sum(gs.map(g=>g.done||g.opts[0]))+'학점'],['확정 학점',sum(locked.map(g=>g.done))+'학점']];
+function mainView(){
+  const complete = state.finished !== null ?
+    '<div class="complete-line"><span>신청 완료 · '+confirmed().length+'과목, '+sum(confirmed().map(g=>g.done))+'학점 · '+elapsed()+'</span>'+
+    btn('report','결과 리포트 보기','blue summary-link')+'</div>' : '';
+  return '<div class="workspace"><div>'+complete+cart(true)+
+    (state.wait.size ? waitPanel() : '')+suggestions()+results()+'</div>'+miniSchedule(true)+'</div>';
+}
+function render(keepSearch=false){
+ updateCompletion();
+ $('#queue-count').textContent=state.mainPhase && state.wait.size || '';
+ document.querySelectorAll('[data-tab="wait"]').forEach(b=>b.hidden=!state.mainPhase);
+ $('#data-note').textContent=state.mainPhase?'예비 인원·경쟁률·여석·강의평가는 모의 데이터입니다.':'예비 인원·경쟁률·강의평가는 모의 데이터입니다.';
+ const t=state.tab,gs=state.groups,locked=confirmed();
+ const info=[['학년도·학기','2026학년도 2학기'],['학번','20260001'],['성명','김학생'],['신청 가능 학점','18학점'],['소속 학부','건축토목환경학부'],['학년','1학년'],['예비 신청 학점',sum(gs.map(g=>g.done||g.opts[0]))+'학점'],['확정 학점',sum(locked.map(g=>g.done))+'학점']];
  $('#student').innerHTML=info.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('');
  document.querySelectorAll('[data-tab]').forEach(b=>{b.classList.toggle('active',b.dataset.tab===t);if(b.dataset.tab===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
- $('#searchzone').innerHTML=t==='prep'||t==='catalog'?searchform():'';
+ if(!keepSearch) $('#searchzone').innerHTML=t==='prep'||t==='catalog'?searchform():'';
  $('#banner').innerHTML=state.msg?'<div class="resultmsg '+(state.error?'error':'')+'"><span>'+esc(state.msg)+'</span>'+btn('clear','닫기','small','aria-label="안내 닫기"')+'</div>':'';
- $('#content').innerHTML=t==='catalog'?catalog():t==='week'?timetable(state.weekMain):cart(main)+(main?results():catalog());
+ const views={
+   prep:()=>'<div class="workspace"><div>'+cart(false)+'</div>'+miniSchedule(false)+'</div>'+catalog(),
+   main:mainView,
+   catalog,
+   week:()=>timetable(state.weekMain),
+   wait:waitPanel,
+   report
+ };
+ $('#content').innerHTML=views[t]();
+ updateClocks();
  paintIcons();
 }
 function beginEdit(index){
@@ -228,9 +1166,27 @@ function drawEditor(){
 }
 function validDraft(opts){const copy=state.groups.map((g,i)=>i===editor.index?group(opts):g);return validate(copy)}
 function endEdit(){if($('#modal').open)$('#modal').close();editor=null}
-function switchTab(t){if(t==='main'||t==='prep')state.weekMain=t==='main';state.tab=t;notice('');render();window.scrollTo(0,0)}
+function switchTab(t){
+  if(t==='main'||t==='prep'){
+    state.mainPhase=t==='main';
+    state.weekMain=state.mainPhase;
+    if(!state.mainPhase && state.sort==='openHigh') state.sort='default';
+  }
+  if(t==='wait' && !state.mainPhase) return;
+  state.tab=t;
+  notice('');
+  render();
+  window.scrollTo(0,0);
+}
 document.addEventListener('input',e=>{if(e.target.id==='lookup'){editor.q=e.target.value;drawPool()}});
 document.addEventListener('change',e=>{
+ if(e.target.id==='course-sort'){
+   state.sort=e.target.value;
+   state.page=0;
+   render(true);
+   $('#course-sort').focus({preventScroll:true});
+   return;
+ }
  if(e.target.id==='preset'){selectPreset(Number(e.target.value));render()}
  if(e.target.name==='category')$('#searchform').requestSubmit();
  if(e.target.id==='force'||e.target.id==='chain'){state[e.target.id]=e.target.checked;notice((e.target.id==='chain'?'2순위 연쇄 마감':'인기 강좌 마감')+'을 '+(e.target.checked?'켰습니다.':'껐습니다.')+' 다음 신청부터 적용됩니다.');render()}
@@ -240,19 +1196,59 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;
  if(b.dataset.tab){switchTab(b.dataset.tab);return}
  const {action,id:key,g,r}=b.dataset;if(!action)return;
+ if(action==='expand-plan'){
+   const plan=state.groups[Number(g)];
+   const field='showBackups';
+   plan[field]=!plan[field];
+   b.setAttribute('aria-expanded',String(plan[field]));
+   document.getElementById('options-'+g).hidden=!plan[field];
+   return;
+ }
  if(action==='dismiss'){endEdit();return}
  if(editor&&$('#modal').open){
   if(action==='pick'){editor.pick=Number(r);editor.q='';editor.error='';drawEditor();$('#lookup').focus();return}
   if(action==='back-edit'){editor.pick=null;editor.error='';drawEditor();return}
   if(action==='choose'){const opts=[...editor.opts];opts[editor.pick]=key;const err=validDraft(opts);if(err)editor.error=err;else{editor.opts=opts;editor.pick=null;editor.error=''}drawEditor();return}
   if(action==='remove-opt'){editor.opts.splice(Number(r),1);editor.error='';drawEditor();return}
-  if(action==='save'){const err=validDraft(editor.opts);if(err){editor.error=err;drawEditor();return}state.groups[editor.index]=group(editor.opts);notice('과목별 신청 순위를 저장했습니다.');endEdit()}
-  else if(action==='remove-group'){const name=C(editor.opts[0]).name;state.groups.splice(editor.index,1);notice('장바구니에서 삭제했습니다. · '+name);endEdit()}
+  if(action==='save'){const err=validDraft(editor.opts);if(err){editor.error=err;drawEditor();return}const previous = state.groups[editor.index];
+    const revised = group(editor.opts);
+    // Editing later choices must not reopen a previously full first choice.
+    for(const key of previous.closed){
+      if(revised.opts[revised.closed.length] !== key) break;
+      revised.closed.push(key);
+    }
+    if(revised.closed.length && previous.batchRank !== null){
+      revised.batchRank = Math.min(previous.batchRank,revised.opts.length);
+    }
+    for(const key of previous.opts){
+      if(!revised.opts.includes(key)) state.wait.delete(key);
+    }
+    state.groups[editor.index]=revised;
+    notice('과목별 신청 순위를 저장했습니다.');
+    endEdit()}
+  else if(action==='remove-group'){const name=C(editor.opts[0]).name;for(const key of state.groups[editor.index].opts) state.wait.delete(key);state.groups.splice(editor.index,1);notice('장바구니에서 삭제했습니다. · '+name);endEdit()}
   else return;
  }else if(action==='edit'){beginEdit(Number(g));return}
+ else if(action==='wait'){ joinWait(key) }
+ else if(action==='leave'){
+   state.wait.delete(key);
+   notice(C(key).name+' 대기 신청을 취소했습니다.');
+ }
+ else if(action==='release'){ allocateSeat(key,performance.now()) }
+ else if(action==='recommend'){ takeSuggestion(Number(g),key) }
+ else if(action==='view-suggestions'){ $('#suggestions').scrollIntoView({block:'start'});return }
+ else if(action==='report'){ switchTab('report');return }
+ else if(action==='print'){ window.print();return }
+ else if(action==='toggle-mini'){
+   state.miniOpen=!state.miniOpen;
+   render(true);
+   return;
+ }
+ else if(action==='expand-week'){ state.weekMain=state.tab==='main';switchTab('week');return }
  else if(action==='apply'){apply(state.groups[Number(g)])}
  else if(action==='batch'){batch()}
- else if(action==='reset'){reset();notice('기본 시간표와 시연 초기 상태를 복원했습니다.');window.scrollTo(0,0)}
+ else if(action==='withdraw'){askCancel(key);return}
+ else if(action==='reset'){reset();notice('기본 시간표와 신청 초기 상태를 복원했습니다.');window.scrollTo(0,0)}
  else if(action==='catalog'){switchTab('catalog');return}
  else if(action==='clear'){notice('')}
  else if(action==='prev'||action==='next'){state.page+=action==='next'?1:-1}
@@ -261,10 +1257,11 @@ document.addEventListener('click',e=>{
   if(err)notice(err,true);else{state.groups.push(g);notice('예비 장바구니에 담았습니다. · '+C(key).name)}
  }
  render();
- if(action==='add')$('#banner').scrollIntoView({block:'nearest'});
+ if(['add','batch','apply','wait','leave','release','recommend'].includes(action))$('#banner').scrollIntoView({block:'nearest'});
 });
 $('#modal').addEventListener('close',()=>{editor=null});
 reset();render();
+setInterval(advanceQueue,500);
 </script><script>(() => {
  const el = id => document.getElementById(id);
  const fmt = new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',hourCycle:'h23',hour:'2-digit',minute:'2-digit',second:'2-digit'});
@@ -273,6 +1270,7 @@ reset();render();
  const pad = n => String(n).padStart(2,'0');
  let baseEpoch=Date.now(), baseTick=performance.now();
  let lastAttempt=-Infinity, demoEnd=null, goal=null;
+ let demoStarted=false;
  try {
   const saved = Number(localStorage.getItem(storageKey));
   if(saved>0 && Number.isFinite(new Date(saved).getTime()) && saved<253402268400000)goal=saved;
@@ -285,24 +1283,40 @@ reset();render();
  function refresh(){
   const time=now();
   el('current-clock').textContent=fmt.format(time);
+  if(!pendingWithdrawal && demoEnd !== null && performance.now() >= demoEnd){
+    demoEnd = null;
+    demoStarted = true;
+    if(dialog.open) dialog.close();
+    if(state.tab !== 'main') switchTab('main');
+  }
   const demo=demoEnd!==null;
+  const demoButton=el('clock-demo');
+  const buttonText=demo?'카운트 중지':'30초 카운트다운';
+  if(demoButton.textContent !== buttonText){
+    demoButton.textContent=buttonText;
+    el('settings-demo').textContent=buttonText;
+  }
+  demoButton.classList.toggle('running',demo);
   const remaining=demo?demoEnd-performance.now():goal===null?null:goal-time;
-  el('count-label').textContent=demo?'시연 시작까지':'본 수강신청까지';
+  const finished = demoStarted && remaining === null;
+  el('count-label').textContent=demo?'본 신청 자동 전환까지':finished?'30초 카운트다운':'본 수강신청까지';
   const countdown=el('countdown');
   countdown.classList.toggle('unset',remaining===null);
   countdown.classList.toggle('soon',remaining!==null && remaining<=60000);
-  countdown.textContent=remaining===null?'시작 시각 미설정':remaining<=0?(demo?'시연 시작':'설정 시각 도달'):duration(remaining);
-  el('target-caption').textContent=demo?'30초 시연':goal===null?'':localISO(goal).replace('T',' ')+' KST';
+  if(finished) countdown.textContent = '본 수강신청 시작';
+  else if(remaining === null) countdown.textContent = '시작 시각 미설정';
+  else countdown.textContent = remaining <= 0 ? '설정 시각 도달' : duration(remaining);
+  el('target-caption').textContent=demo?'':goal===null?'':localISO(goal).replace('T',' ')+' KST';
  }
  function sync(){
    lastAttempt=performance.now();
    baseEpoch=Date.now();
    baseTick=performance.now();
-   el('time-source').textContent='오프라인 · 기기 시각';
+   el('time-source').textContent='기기 시각 기준';
    refresh();
  }
  function persist(value){
-  goal=value;demoEnd=null;
+  goal=value;demoEnd=null;demoStarted=false;
   try{if(value===null)localStorage.removeItem(storageKey);else localStorage.setItem(storageKey,String(value))}catch{}
  }
  const dialog=el('clock-dialog');
@@ -320,9 +1334,21 @@ reset();render();
   }
   persist(epoch);dialog.close();refresh();
  });
- el('clock-demo').addEventListener('click',()=>{demoEnd=performance.now()+30000;dialog.close();refresh()});
+ function toggleDemo(){
+  if(dialog.open) dialog.close();
+  demoStarted = false;
+  if(demoEnd === null){
+    demoEnd = performance.now()+30000;
+    if(state.tab === 'main') switchTab('prep');
+  }else{
+    demoEnd = null;
+  }
+  refresh();
+ }
+ el('clock-demo').addEventListener('click',toggleDemo);
+ el('settings-demo').addEventListener('click',toggleDemo);
  el('clock-remove').addEventListener('click',()=>{persist(null);dialog.close();refresh()});
- document.querySelector('[data-action="reset"]').addEventListener('click',()=>{demoEnd=null;refresh()});
+ document.querySelector('[data-action="reset"]').addEventListener('click',()=>{demoEnd=null;demoStarted=false;refresh()});
  el('sync-clock').addEventListener('click',sync);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){refresh();if(performance.now()-lastAttempt>5000)sync()}});
  window.addEventListener('pageshow',event=>{if(event.persisted)sync()});
